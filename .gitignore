@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+.ruff_cache/
+
+# Quarto output and execution cache (CI always executes from scratch)
+_book/
+_freeze/
+.quarto/
+*.quarto_ipynb
+
+/.quarto/
+**/*.quarto_ipynb

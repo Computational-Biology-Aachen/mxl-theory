@@ -1,0 +1,39 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "The theory behind MxlPy"
+  subtitle: "A companion to the MxlPy documentation"
+  author: "Computational Biology Aachen"
+  site-url: https://cpbl.rwth-aachen.de/mxl-theory/
+  repo-url: https://github.com/Computational-Biology-Aachen/mxl-theory
+  repo-actions: [edit, issue]
+  downloads: [pdf]
+  chapters:
+    - index.qmd
+    - part: "Foundations"
+      chapters:
+        - chapters/01-models-as-odes.py
+    - references.qmd
+
+bibliography: references.bib
+
+execute:
+  freeze: auto
+  echo: true
+
+jupyter: python3
+
+crossref:
+  chapters: true
+
+format:
+  html:
+    theme: cosmo
+    html-math-method: mathjax
+    code-fold: false
+    toc-depth: 3
+  pdf:
+    documentclass: scrreprt
+    pdf-engine: xelatex

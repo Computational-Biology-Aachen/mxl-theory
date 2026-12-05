@@ -1,0 +1,30 @@
+# Preface {.unnumbered}
+
+[MxlPy](https://github.com/Computational-Biology-Aachen/MxlPy) is a Python library for building, simulating and analysing ODE models of biological systems, and for combining them with machine learning. Its [documentation](https://cpbl.rwth-aachen.de/MxlPy/) shows *how* to use each feature. This book explains *why* those features work: what each method computes, which assumptions it makes, when it breaks down, and how MxlPy implements it.
+
+## How to read this book
+
+Chapters build on each other roughly in the order of the table of contents. Every chapter
+
+- derives the theory with as little machinery as needed,
+- illustrates it with small, executable examples that use MxlPy where it helps and plain NumPy/SciPy where seeing the raw computation is more instructive,
+- ends with pointers to the matching MxlPy documentation.
+
+The planned chapters are listed in the [roadmap](https://github.com/Computational-Biology-Aachen/mxl-theory/blob/main/ROADMAP.md).
+
+## Notation
+
+| Symbol | Meaning |
+|---|---|
+| $x \in \mathbb{R}^n$ | state variables (concentrations or amounts) |
+| $p \in \mathbb{R}^q$ | parameters |
+| $v(x, p) \in \mathbb{R}^r$ | reaction rates (fluxes) |
+| $N \in \mathbb{R}^{n \times r}$ | stoichiometric matrix |
+| $J = \partial f / \partial x$ | Jacobian of the right-hand side $f$ |
+| $L$ | matrix whose rows span the conservation laws, $L N = 0$ |
+
+Vectors are columns. A subscript $\cdot^*$ marks a steady state.
+
+## Running the code
+
+All code cells execute during the build. To run them yourself, clone the [repository](https://github.com/Computational-Biology-Aachen/mxl-theory) and install the environment with `uv sync`.

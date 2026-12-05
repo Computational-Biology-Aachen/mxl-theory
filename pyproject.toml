@@ -1,0 +1,33 @@
+[project]
+name = "mxl-theory"
+version = "0.1.0"
+description = "Companion book on the theory behind MxlPy"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "jupyter>=1.1.1",
+  "matplotlib>=3.10",
+  "mxlpy>=0.77.0",
+  "numpy>=2.3",
+  "pandas>=2.3",
+  "scipy>=1.16",
+  "sympy>=1.14",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.14"]
+
+[tool.uv]
+package = false
+exclude-newer = "3 days"
+
+[tool.ruff]
+extend-include = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Chapters are notebooks: imports sit next to first use, and figure captions /
+# display math in markdown cells cannot be wrapped.
+"chapters/*" = ["E402", "E501"]
