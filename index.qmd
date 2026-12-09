@@ -213,6 +213,16 @@ $I$ an identity matrix.
 | $f_\mathrm{mech}$ | known mechanistic part of a universal differential equation | @sec-ude |
 | $v_\mathrm{miss}$ | missing rate learned by the network (local) | @sec-ude-example |
 | $\lambda_\mathrm{wd}$, $\lambda_\mathrm{c}$ | strengths of weight decay and of the correction penalty | @sec-ude-regularisation |
+| $x_\mathrm{m}$, $x_\mathrm{u}$, $n_\mathrm{m}$, $n_\mathrm{u}$ | measured and unmeasured state variables and their numbers | @sec-markov |
+| $f_\mathrm{m}$, $f_\mathrm{u}$, $\ell_\mathrm{m}$, $\ell_\mathrm{u}$ | right-hand side and conservation law split accordingly | @sec-markov |
+| $x_i^\mathrm{A}$ | $x_i$ in experiment A (local) | @sec-hidden-example |
+| $\mathcal{K}(\tau)$, $\tau$ | memory kernel and time lag (local) | @sec-memory |
+| $t_\mathrm{d}$ | mean delay | @sec-memory |
+| $x_\mathrm{a} \in \mathbb{R}^{n_\mathrm{a}}$ | latent states of an augmented model; compartments of a linear chain | @sec-memory, @sec-augmented-models |
+| $\Gamma$ | readout matrix of the latent states | @sec-augmented-models |
+| $\Xi$ | invertible change of latent coordinates (local) | @sec-augmented-models |
+| $k_\mathrm{in}$, $k_\mathrm{out}$ | rate constants of the linear latent state (local) | @sec-augmented-models |
+| $\mathcal{L}_\mathrm{pen}$ | penalty added to the loss | @sec-adequacy |
 
 ## Running the code
 

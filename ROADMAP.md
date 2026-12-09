@@ -131,7 +131,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 - **Prerequisites:** 7, 10.
 - **MxlPy:** `mxl-ude`.
 
-### 16. Augmented systems and the "Markov" requirement · planned
+### 16. Augmented systems and the "Markov" requirement · drafted
 - **Goal:** know when the measured variables are enough to make the dynamics closed.
 - **Concepts:** state sufficiency (Markov property), hidden and unmeasured states, augmented ODEs, delay/memory effects, model-adequacy checks.
 - **Prerequisites:** 15.

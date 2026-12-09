@@ -59,7 +59,7 @@
 # intermediate or a slow process carries memory, no vector field on the
 # measured variables reproduces the data. Adding latent dimensions,
 # *augmented* neural ODEs [@dupont2019], lifts this restriction; that is
-# the subject of the next chapter.
+# the subject of @sec-augmented.
 #
 # ## Universal differential equations {#sec-ude}
 #
@@ -624,7 +624,7 @@ print(f"k1 = {float(jax_ude.ode.pars[0]):.3f}")
 # is an Equinox module: `jax_ude.integrate` and `simulate_time_course`
 # simulate it, and its parts can be evaluated separately, `jax_ude.nn` for
 # the learned term, as in @fig-ude-mxlpy below. `Anode` and `AugUde` add
-# hidden dimensions, the subject of the next chapter.
+# hidden dimensions, the subject of @sec-augmented.
 #
 # **Hidden-state blocks.** `add_hidden_states` adds a small network to a
 # regular MxlPy model. With `n_hidden=0` the block has no states of its
