@@ -19,6 +19,7 @@ book:
         - chapters/03-timescale-separation.py
     - part: "Local behaviour"
       chapters:
+        - chapters/04-steady-states.py
         - chapters/07-local-sensitivities.py
     - references.qmd
 

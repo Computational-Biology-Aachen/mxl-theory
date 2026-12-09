@@ -44,7 +44,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 
 ## Part II: Local behaviour
 
-### 4. Jacobian, steady states, stability · planned
+### 4. Jacobian, steady states, stability · drafted
 - **Goal:** find steady states and classify them.
 - **Concepts:** linearisation, Jacobian, root finding vs simulating to steady state, handling conserved pools (reduced systems), eigenvalues, Lyapunov stability, oscillations.
 - **Prerequisites:** 1.

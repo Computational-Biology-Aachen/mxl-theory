@@ -9,7 +9,8 @@
 # the stoichiometry alone tells us before we simulate anything: which
 # quantities are conserved, which flux distributions can be steady, and why
 # conservation laws make the Jacobian singular. That last point comes back
-# in steady-state, stability and control analysis.
+# in steady-state and stability analysis (@sec-steady-states) and in
+# control analysis.
 #
 # ## From reactions to differential equations
 #
