@@ -31,6 +31,7 @@ book:
         - chapters/11-bayesian-inference.py
         - chapters/12-identifiability.py
         - chapters/13-prediction-uncertainty.py
+        - chapters/14-model-selection.py
     - references.qmd
 
 bibliography: references.bib

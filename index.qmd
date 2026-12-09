@@ -198,6 +198,16 @@ $I$ an identity matrix.
 | $z$, $\sigma_\star$, $p^\dagger(z)$ | pseudo data point, its standard deviation, and the refit with it (local) | @sec-prediction-profile |
 | $\mathcal{L}_\mathrm{val}(y_\star)$ | validation profile of a new data point | @sec-validation |
 | $\eta_\star$, $\sigma_\star$ | noise of a new measurement and its standard deviation | @sec-validation |
+| $\mathcal{M}_a$, $p_a$, $m_a$ | candidate model $a$, its parameters and its number of estimated parameters | @sec-ms-candidates |
+| $\hat p_a$, $\hat{\mathcal{L}}_a$ | estimate and minimised loss of $\mathcal{M}_a$ | @sec-ms-candidates |
+| $\tilde y$ | independent replicate of the data (local) | @sec-overfitting |
+| $\mathrm{AIC}$, $\mathrm{AICc}$, $\mathrm{BIC}$ | Akaike, corrected Akaike and Bayesian information criteria | @sec-information-criteria |
+| $\Delta_a$, $W_a$ | criterion difference to the best candidate and Akaike (or BIC) weight (local) | @sec-information-criteria |
+| $n_\mathrm{fold}$ | number of cross-validation folds | @sec-cross-validation |
+| $D_\mathrm{LR}$ | likelihood-ratio statistic $2(\hat{\mathcal{L}}_0 - \hat{\mathcal{L}}_1)$ | @sec-lrt |
+| $\operatorname{pr}(y \mid \mathcal{M}_a)$, $B_{ab}$ | evidence of a model and Bayes factor | @sec-bayes-factors |
+| $\sigma_\mathrm{prior}$ | prior standard deviation of $\log K_m$ (local) | @sec-bayes-factors |
+| $n_\mathrm{sw}$ | number of switchable features of a model space | @sec-model-spaces |
 
 ## Running the code
 

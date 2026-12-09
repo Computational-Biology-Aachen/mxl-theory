@@ -117,7 +117,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 - **Prerequisites:** 11, 12.
 - **MxlPy:** `prediction-uncertainty`, `monte-carlo`, `mc.py`, `identify/_prediction.py`.
 
-### 14. Model selection and discrimination — must · planned
+### 14. Model selection and discrimination — must · drafted
 - **Goal:** choose between competing mechanisms.
 - **Concepts:** AIC/AICc/BIC, likelihood-ratio tests, model spaces, overfitting, cross-validation.
 - **Prerequisites:** 9, 10.

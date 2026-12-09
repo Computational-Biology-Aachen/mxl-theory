@@ -682,7 +682,8 @@ plt.show()
 # they should. The log evidence agrees between runs to within a few
 # tenths, which gives a sense of its Monte Carlo error. Its value says
 # nothing on its own; it becomes useful when it is compared with the
-# evidence of a competing model, which is a topic of model selection.
+# evidence of a competing model, which is a topic of model selection
+# (@sec-bayes-factors).
 #
 # The price of SMC is its population. Every stage moves all particles
 # with several MCMC steps, so each run above needed $1000 \times 10$
