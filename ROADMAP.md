@@ -62,7 +62,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 - **Prerequisites:** 4.
 - **MxlPy:** `mca`.
 
-### 7. Local sensitivities · planned
+### 7. Local sensitivities · drafted
 - **Goal:** compute derivatives of trajectories and objectives with respect to parameters.
 - **Concepts:**
   - finite differences: step choice, truncation vs round-off error;

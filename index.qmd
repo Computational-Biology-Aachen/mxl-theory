@@ -22,6 +22,9 @@ The planned chapters are listed in the [roadmap](https://github.com/Computationa
 | $N \in \mathbb{R}^{n \times r}$ | stoichiometric matrix |
 | $J = \partial f / \partial x$ | Jacobian of the right-hand side $f$ |
 | $L$ | matrix whose rows span the conservation laws, $L N = 0$ |
+| $S = \partial x / \partial p$ | local (forward) sensitivities |
+| $w$ | cotangent: derivative of a loss with respect to an output |
+| $\lambda$ | adjoint state, pulled back from the cotangents |
 
 Vectors are columns. A subscript $\cdot^*$ marks a steady state.
 

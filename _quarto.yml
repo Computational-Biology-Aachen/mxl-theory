@@ -15,6 +15,9 @@ book:
     - part: "Foundations"
       chapters:
         - chapters/01-models-as-odes.py
+    - part: "Local behaviour"
+      chapters:
+        - chapters/07-local-sensitivities.py
     - references.qmd
 
 bibliography: references.bib
