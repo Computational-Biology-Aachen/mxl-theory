@@ -37,6 +37,9 @@ book:
         - chapters/15-node-ude.py
         - chapters/16-augmented-systems.py
         - chapters/17-surrogates-sbi.py
+    - part: "Designing experiments"
+      chapters:
+        - chapters/18-experimental-design.py
     - references.qmd
 
 bibliography: references.bib

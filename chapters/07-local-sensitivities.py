@@ -1,8 +1,8 @@
 # %% [markdown]
 # # Local sensitivities {#sec-local-sensitivities}
 #
-# Fitting, identifiability, experimental design and metabolic control
-# analysis (@sec-mca) all need the same ingredient: the derivative of what a model
+# Fitting, identifiability, experimental design (@sec-experimental-design)
+# and metabolic control analysis (@sec-mca) all need the same ingredient: the derivative of what a model
 # predicts with respect to its parameters. If $k_1$ increases a little, how
 # does the concentration of $y$ at $t = 2$ change? And by how much does
 # the mismatch between model and data change?

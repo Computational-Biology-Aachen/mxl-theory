@@ -693,8 +693,7 @@ plt.show()
 # which the candidates only appear to differ. And the experiment that
 # discriminates best between two candidates is not necessarily the one
 # that estimates their parameters best. Both points are the subject of
-# optimal experimental design, to which the last part of the book is
-# devoted.
+# optimal experimental design (@sec-oed-discrimination).
 #
 # ## Searching model spaces {#sec-model-spaces}
 #
@@ -946,7 +945,8 @@ assay_selection.table[["k", "log_likelihood", "aicc", "bic", "delta", "weight"]]
 # turns such a correction into readable candidate terms by sparse
 # regression, which are then ranked with `select.compare`; both belong to
 # the mechanistic-learning part of the book. A `design` module selects
-# experiments, including ones that discriminate between candidates.
+# experiments, including ones that discriminate between candidates
+# (@sec-oed-mxlpy).
 #
 # ## Summary
 #

@@ -145,7 +145,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 
 ## Part V: Designing experiments
 
-### 18. Optimal experimental design · planned
+### 18. Optimal experimental design · drafted
 - **Goal:** choose experiments that are as informative as possible.
 - **Concepts:** FIM criteria (D, A, E), robust and Bayesian OED, design for prediction, design for model discrimination, sequential design.
 - **Prerequisites:** 12, 13, 14 (and 11 for Bayesian OED).

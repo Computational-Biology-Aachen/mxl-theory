@@ -292,7 +292,8 @@ for name, g in PREDICTIONS.items():
 # around $\hat p$ in whatever coordinates it is computed, while the actual
 # confidence region of $K_m$ is bounded on one side only. Where the
 # linearisation is good, the delta method is accurate and by far the
-# cheapest option, and it is what optimal experimental design builds on.
+# cheapest option, and it is what optimal experimental design builds on
+# (@sec-experimental-design).
 #
 # ## Monte Carlo propagation {#sec-mc-propagation}
 #

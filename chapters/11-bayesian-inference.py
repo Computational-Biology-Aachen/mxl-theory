@@ -700,7 +700,7 @@ plt.show()
 # start from the prior, SMC needs no starting point, and its evidence
 # estimate comes for free. The same machinery adds data one batch at a
 # time, tempering only the likelihood of the new batch, which is natural
-# for sequential experimental design.
+# for sequential experimental design (@sec-oed-sequential).
 #
 # ## Posterior and profile likelihood {#sec-posterior-profile}
 #

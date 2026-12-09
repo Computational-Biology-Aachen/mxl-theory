@@ -617,7 +617,8 @@ plt.show()
 #   a perturbation that excites the sloppy direction: in the chain, a
 #   measurement of $x$ fixes $k_1$ and $x_0$ at once, and one early time
 #   point inside the initial layer bounds $k_2$. Choosing such experiments
-#   systematically is optimal experimental design.
+#   systematically is optimal experimental design
+#   (@sec-experimental-design).
 # - **Use prior knowledge.** A literature value for one parameter of a
 #   non-identifiable combination fixes the others. Fixing it is the
 #   blunt version; a prior (@sec-priors) is the honest one, which keeps
