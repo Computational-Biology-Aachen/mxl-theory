@@ -223,6 +223,13 @@ $I$ an identity matrix.
 | $\Xi$ | invertible change of latent coordinates (local) | @sec-augmented-models |
 | $k_\mathrm{in}$, $k_\mathrm{out}$ | rate constants of the linear latent state (local) | @sec-augmented-models |
 | $\mathcal{L}_\mathrm{pen}$ | penalty added to the loss | @sec-adequacy |
+| $\hat y_\mathrm{sur}(\theta)$, $\delta$ | learned surrogate of the model predictions and its error (local) | @sec-surrogates, @sec-surrogate-error |
+| $n_\mathrm{sim}$ | number of simulations in a training set | @sec-surrogates |
+| $y^{[i]}$ | data set simulated with the $i$-th sample $p^{[i]}$ | @sec-sbi |
+| $\epsilon_\mathrm{ABC}$ | tolerance of approximate Bayesian computation | @sec-abc |
+| $q_\Theta(\theta \mid y)$ | approximate posterior learned by neural posterior estimation | @sec-npe |
+| $\mu_\Theta(y)$, $\Sigma_\Theta(y)$ | mean and covariance of a Gaussian $q_\Theta$ | @sec-npe |
+| $D_\mathrm{KL}(a \Vert b)$ | Kullback–Leibler divergence | @sec-npe |
 
 ## Running the code
 

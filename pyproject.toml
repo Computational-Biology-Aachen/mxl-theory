@@ -12,6 +12,7 @@ dependencies = [
   "pandas>=2.3",
   "scipy>=1.16",
   "sympy>=1.14",
+  "torch>=2.5.1",
 ]
 
 [dependency-groups]
@@ -20,6 +21,18 @@ dev = ["ruff>=0.14"]
 [tool.uv]
 package = false
 exclude-newer = "3 days"
+
+[[tool.uv.index]]
+explicit = true
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+
+[tool.uv.sources]
+# Chapter 17 trains MxlPy's torch surrogates and NPE estimators (MxlPy's
+# equinox trainers also need torch, for its DataLoader).
+# Plain PyPI torch on Linux is the CUDA build (with triton), which CI's
+# GPU-less runner doesn't need: use the CPU-only wheels there.
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 [tool.ruff]
 extend-include = ["*.ipynb"]

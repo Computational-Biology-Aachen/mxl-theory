@@ -137,7 +137,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 - **Prerequisites:** 15.
 - **MxlPy:** `augmented-ode`; roadmap `select/_adequacy.py`.
 
-### 17. Surrogates and simulation-based inference — should · planned
+### 17. Surrogates and simulation-based inference — should · drafted
 - **Goal:** replace expensive simulations with learned approximations, and do inference without a likelihood.
 - **Concepts:** learned surrogates, neural posterior estimation, amortised inference.
 - **Prerequisites:** 11, 15.

@@ -36,6 +36,7 @@ book:
       chapters:
         - chapters/15-node-ude.py
         - chapters/16-augmented-systems.py
+        - chapters/17-surrogates-sbi.py
     - references.qmd
 
 bibliography: references.bib

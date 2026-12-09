@@ -543,7 +543,7 @@ def mm_sqssa() -> Model:
 # `surrogates.qss.Surrogate`. A surrogate is a function of named arguments
 # with named outputs. Outputs that have a stoichiometry act as reactions,
 # all others as derived quantities. Unlike the neural-network surrogates of
-# later chapters, a QSS surrogate wraps a plain Python function, typically
+# @sec-surrogates-sbi, a QSS surrogate wraps a plain Python function, typically
 # the closed-form or numerically computed solution of $g(x, y) = 0$:
 
 
