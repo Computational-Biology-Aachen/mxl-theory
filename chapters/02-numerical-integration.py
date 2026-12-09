@@ -525,7 +525,7 @@ plt.show()
 # %% [markdown]
 # A practical rule: choose $\mathrm{atol}$ a few orders of magnitude below
 # the smallest concentration that matters, or rescale the model so that
-# all species are of order one. MxlPy's integrators default to
+# all species are of order one (@sec-units). MxlPy's integrators default to
 # $\mathrm{rtol} = \mathrm{atol} = 10^{-8}$, which is tight enough for most
 # models in their natural units, but not for species in the nanomolar range
 # expressed in molar.

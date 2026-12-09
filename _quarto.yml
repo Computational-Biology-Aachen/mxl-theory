@@ -43,6 +43,7 @@ book:
     - references.qmd
   appendices:
     - chapters/appendix-a-label-models.py
+    - chapters/appendix-b-compartments-units.py
 
 bibliography: references.bib
 

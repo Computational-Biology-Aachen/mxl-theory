@@ -250,6 +250,13 @@ $I$ an identity matrix.
 | $k_\mathrm{A}$, $k_\mathrm{B}$, $k_\mathrm{in}$, $k_\mathrm{out}$ | rate constants of the two-route example (local) | @sec-label-example |
 | $\mathrm{src}(r, k)$ | species and position that position $k$ receives in reaction $r$ | @sec-linear-labels |
 | $r \to i$, $r \leftarrow i$ | reactions producing and consuming species $i$ (in sums) | @sec-linear-labels |
+| $V_i$ | volume of the compartment that contains species $i$ (local) | @sec-amounts |
+| $\tilde x_i = V_i x_i$, $\tilde v_j$ | amount of species $i$ and rate of reaction $j$ in amount per time | @sec-amounts |
+| $V_{\mathrm{ref},j}$ | reference volume of a rate $v_j$ per volume, $\tilde v_j = V_{\mathrm{ref},j} v_j$ | @sec-amounts |
+| $A$, $k$ | membrane area and permeability of the transport example (local) | @sec-transport |
+| $\tilde k_i$ | rate factor: kinetic constant acting on an amount | @sec-volume-rate-laws |
+| $\mathsf{N}$, $\mathsf{L}$, $\mathsf{T}$ | base dimensions amount, length and time | @sec-units |
+| $[q]$, $\operatorname{dim}(q)$ | unit of a quantity $q$ and its vector of dimension exponents | @sec-units |
 
 ## Running the code
 
