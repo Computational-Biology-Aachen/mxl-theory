@@ -142,6 +142,20 @@ $I$ an identity matrix.
 | $S_i$, $S_{T,i}$ | first- and total-order Sobol indices | @sec-sobol |
 | $a$, $b$ | constants of the Ishigami function (local) | @sec-sobol |
 | $A$, $B$, $A_B^{(i)}$ | Saltelli sample matrices | @sec-saltelli |
+| $y_i$, $\hat y_i(p)$ | measurement $i$ and its model prediction | @sec-observation-model |
+| $n_y$ | number of measurements (data points) | @sec-observation-model |
+| $\eta_i$ | measurement noise of data point $i$ | @sec-observation-model |
+| $\operatorname{pr}(\cdot)$ | probability density; $\operatorname{pr}(y \mid p)$ is the likelihood | @sec-observation-model |
+| $\hat p$ | maximum-likelihood estimate | @sec-observation-model |
+| $\sigma_i$ | standard deviation of the noise of data point $i$ | @sec-gaussian-ml |
+| $\chi_i$, $\chi^2$ | standardised residual $(\hat y_i - y_i) / \sigma_i$ and $\sum_i \chi_i^2$ | @sec-gaussian-ml |
+| $\mathrm{RSS}$ | residual sum of squares $\sum_i (\hat y_i - y_i)^2$ | @sec-gaussian-ml |
+| $\sigma_\mathrm{abs}$, $\sigma_\mathrm{rel}$ | absolute and relative part of the noise | @sec-relative-noise |
+| $\xi$ | standard normal random variable (local) | @sec-relative-noise |
+| $g(\chi)$, $g'(\chi)$ | loss of one standardised residual and its influence (local) | @sec-robust |
+| $c$, $\nu$ | threshold of Huber's loss and degrees of freedom of Student's $t$ (local) | @sec-robust |
+| $y_\mathrm{LOD}$ | limit of detection | @sec-censoring |
+| $\mathrm{ac}(\tau)$, $\tau_\mathrm{max}$, $Q_\mathrm{LB}$ | residual autocorrelation at lag $\tau$, largest lag, Ljung–Box statistic (local) | @sec-residuals |
 
 ## Running the code
 

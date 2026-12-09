@@ -81,7 +81,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 
 ## Part III: Inference
 
-### 9. Likelihoods and noise models — must · planned
+### 9. Likelihoods and noise models — must · drafted
 - **Goal:** state which statistical model each objective function assumes.
 - **Concepts:** least squares as the Gaussian maximum-likelihood estimate, heteroscedastic and relative noise, robust losses, weighting, analysing residuals.
 - **Prerequisites:** 1.

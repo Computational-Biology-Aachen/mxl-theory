@@ -24,6 +24,9 @@ book:
         - chapters/06-mca.py
         - chapters/07-local-sensitivities.py
         - chapters/08-global-sensitivity.py
+    - part: "Inference"
+      chapters:
+        - chapters/09-likelihoods.py
     - references.qmd
 
 bibliography: references.bib
