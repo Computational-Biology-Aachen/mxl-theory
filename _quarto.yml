@@ -32,6 +32,9 @@ book:
         - chapters/12-identifiability.py
         - chapters/13-prediction-uncertainty.py
         - chapters/14-model-selection.py
+    - part: "Mechanistic learning"
+      chapters:
+        - chapters/15-node-ude.py
     - references.qmd
 
 bibliography: references.bib

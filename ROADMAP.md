@@ -125,7 +125,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 
 ## Part IV: Mechanistic learning
 
-### 15. Neural ODEs and universal differential equations · planned
+### 15. Neural ODEs and universal differential equations · drafted
 - **Goal:** combine mechanistic models with learned terms.
 - **Concepts:** NODEs vs UDEs, embedding neural networks in RHS terms, training through the solver (links to 7), regularisation, recovering missing mechanisms.
 - **Prerequisites:** 7, 10.

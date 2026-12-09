@@ -372,7 +372,7 @@ plt.show()
 # - **Adjoints** give the gradient of the scalar loss in one backward
 #   solve, independent of $m$. They suit quasi-Newton methods, which only
 #   need $\nabla \mathcal{L}$, and pay off once the model has many
-#   parameters, such as the neural-network terms of later chapters.
+#   parameters, such as the neural-network terms of @sec-node-ude.
 #
 # For steady-state data, the implicit function theorem gives the
 # sensitivities from one linear solve per steady state (@sec-ss-sens), so
@@ -992,7 +992,7 @@ plt.show()
 # gradient clipping and curriculum training on growing prefixes of the
 # time series. With thousands of parameters, a residual Jacobian is too
 # expensive, and adjoint gradients with first-order updates are the
-# practical choice. Those models are the subject of later chapters.
+# practical choice. Those models are the subject of @sec-node-ude.
 #
 # ## Summary
 #

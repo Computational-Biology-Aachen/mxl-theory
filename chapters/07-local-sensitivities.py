@@ -1084,7 +1084,7 @@ plt.show()
 # $n = 16$ states and a variable number of parameters,
 # $\dot x = -x + V \tanh(Wx + b)$. This is the form of the neural-network
 # terms that universal differential equations add to mechanistic models
-# (later chapters). Its parameter count grows with the hidden width $H$ as
+# (@sec-node-ude). Its parameter count grows with the hidden width $H$ as
 # $m = 2nH + H$.
 
 # %%

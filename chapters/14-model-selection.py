@@ -232,7 +232,7 @@ plt.show()
 # the fit follow the noise a little more, which shows up as a better fit
 # and a worse prediction. With a few parameters and plenty of data, the
 # effect is small. With many parameters, such as the neural-network terms
-# of later chapters, it dominates, and the loss on the training data
+# of @sec-node-ude, it dominates, and the loss on the training data
 # says almost nothing about the quality of a model.
 #
 # ## Information criteria {#sec-information-criteria}
