@@ -300,8 +300,9 @@ plt.show()
 # \end{aligned}
 # $$ {#eq-branched}
 #
-# Every rate carries its own enzyme activity $e_i = 1$, so that control
-# coefficients are response coefficients. ATP + ADP $= 2$ is conserved, so
+# Every rate is proportional to its own enzyme activity $e_i = 1$, so the
+# response coefficients with respect to $e_i$ are the control coefficients
+# of reaction $i$. ATP + ADP $= 2$ is conserved, so
 # $n = 4$, $r = 5$ and $\operatorname{rank} N = 3$. We take $S_1$, $S_2$
 # and ATP as independent; the ADP row of $N$ is minus the ATP row. We find
 # the steady state with a root finder on the augmented system
@@ -463,11 +464,14 @@ for name, err in checks.items():
 # | `response_coefficients` | $R$ of variables and fluxes | the steady state, or a time course |
 #
 # All three return scaled coefficients by default (`normalized=True`) and
-# unscaled ones with `normalized=False`. There is no separate function for
-# control coefficients: give every reaction an enzyme parameter with
-# $\pi^i_{e_i} = 1$, as in @eq-branched, and the response coefficients to
-# these parameters are the control coefficients. For a parameter with
-# another elasticity, divide by it (@eq-partitioned).
+# unscaled ones with `normalized=False`. MxlPy computes response
+# coefficients, and control coefficients are a special case of them: by
+# @eq-partitioned, the response coefficient with respect to a parameter that
+# $v_i$ is proportional to, such as an enzyme amount with
+# $\pi^i_{e_i} = 1$, *is* the control coefficient of reaction $i$. That is
+# why every reaction of @eq-branched carries such a parameter. The response
+# coefficients to any other parameter are control coefficients weighted by
+# its elasticities.
 #
 # Here is the branched pathway, written as an MxlPy model. A factory
 # function gives a fresh model for every call:
@@ -687,6 +691,8 @@ plt.show()
 #   (`mca.response_coefficients`, by the implicit function theorem with a
 #   finite-difference fallback), at steady state or along trajectories, and
 #   supply–demand rate characteristics (`mca.rate_characteristics`).
+#   Response coefficients with respect to parameters that a rate is
+#   proportional to, such as enzyme amounts, are the control coefficients.
 #
 # **In the MxlPy documentation:** *Metabolic control analysis* covers
 # elasticities, response coefficients (normalised and unnormalised, by
