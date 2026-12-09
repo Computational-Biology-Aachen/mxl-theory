@@ -33,13 +33,13 @@
 # ## Elasticities {#sec-elasticities}
 #
 # An elasticity describes a single reaction in isolation. Hold everything
-# else fixed, change one concentration $x_k$ (or one parameter $p_m$), and
+# else fixed, change one concentration $x_k$ (or one parameter $p$), and
 # see how the rate $v_i$ responds. The *unscaled* elasticities are the
 # partial derivatives we already met in @eq-jacobian,
 #
 # $$
 # E = \frac{\partial v}{\partial x} \in \mathbb{R}^{r \times n}, \qquad
-# \Pi = \frac{\partial v}{\partial p} \in \mathbb{R}^{r \times q}.
+# \Pi = \frac{\partial v}{\partial p} \in \mathbb{R}^{r \times m}.
 # $$
 #
 # Biochemists prefer relative changes, which are dimensionless and do not
@@ -48,7 +48,7 @@
 # $$
 # \varepsilon^i_k = \frac{x_k}{v_i} \frac{\partial v_i}{\partial x_k}
 # = \frac{\partial \ln v_i}{\partial \ln x_k}, \qquad
-# \pi^i_m = \frac{p_m}{v_i} \frac{\partial v_i}{\partial p_m} ,
+# \pi^i_p = \frac{p}{v_i} \frac{\partial v_i}{\partial p} ,
 # $$ {#eq-elasticity}
 #
 # or in matrix form $\varepsilon = D_v^{-1} E D_x$, with diagonal matrices
@@ -61,10 +61,10 @@
 #   reaction order, at every state.
 # - **Michaelis–Menten.** @eq-mm gives $\varepsilon = K_m / (K_m + s)$: one
 #   at low substrate, falling to zero as the enzyme saturates.
-# - **Reversible reactions.** For $v = k_+ s - k_- p$, the substrate
-#   elasticity is $\varepsilon_s = k_+ s / v = 1 / (1 - \rho)$ and the
-#   product elasticity $\varepsilon_p = -\rho / (1 - \rho)$, where
-#   $\rho = k_- p / (k_+ s)$ is the *disequilibrium ratio* (mass-action
+# - **Reversible reactions.** For $v = k_+ a - k_- b$, the substrate
+#   elasticity is $\varepsilon_a = k_+ a / v = 1 / (1 - \rho)$ and the
+#   product elasticity $\varepsilon_b = -\rho / (1 - \rho)$, where
+#   $\rho = k_- b / (k_+ a)$ is the *disequilibrium ratio* (mass-action
 #   ratio over equilibrium constant). Near equilibrium, $\rho \to 1$, both
 #   diverge: a tiny change of a concentration changes the small net rate by
 #   a large fraction.
@@ -240,9 +240,9 @@ plt.show()
 # The flux control over *every* flux adds up to one, and the control over
 # every concentration to zero [@kacser1973; @heinrich1974]. There is also
 # a physical argument. Multiplying all enzyme activities by the same factor
-# $\lambda$ multiplies every rate by $\lambda$, which is the same as running
-# the clock $\lambda$ times faster. The steady-state concentrations stay
-# where they are, and all fluxes grow by $\lambda$. Expressed through the
+# $\kappa$ multiplies every rate by $\kappa$, which is the same as running
+# the clock $\kappa$ times faster. The steady-state concentrations stay
+# where they are, and all fluxes grow by $\kappa$. Expressed through the
 # partitioned response with $\pi^i_{e_i} = 1$, that is
 # @eq-summation-scaled. This is why a single rate-limiting step is the
 # exception: if one enzyme has control coefficient one, all others together
@@ -262,13 +262,13 @@ plt.show()
 # Without conservation laws, $\Lambda = I$, and the scaled versions read
 #
 # $$
-# \sum_i \hat C^{x_k}_i \, \varepsilon^i_{x_m} = -\delta_{km}, \qquad
-# \sum_i \hat C^{j_l}_i \, \varepsilon^i_{x_m} = 0 .
+# \sum_i \hat C^{x_k}_i \, \varepsilon^i_{x_{k'}} = -\delta_{kk'}, \qquad
+# \sum_i \hat C^{j_l}_i \, \varepsilon^i_{x_{k'}} = 0 .
 # $$ {#eq-connectivity-scaled}
 #
 # The flux version is the "perturbation that cancels out" argument. Change
-# the activities of all enzymes acting on $x_m$ in proportion to their
-# elasticities, with the opposite sign: the change of $x_m$ that each
+# the activities of all enzymes acting on $x_{k'}$ in proportion to their
+# elasticities, with the opposite sign: the change of $x_{k'}$ that each
 # perturbation would cause is cancelled by the others, so nothing moves.
 #
 # Summation and connectivity together are $n_0 + \dim \ker N$ equations per
@@ -427,8 +427,8 @@ for name, err in checks.items():
 #
 # - **A factorisation.** @eq-partitioned splits every response into a
 #   network part (control coefficients, one per reaction) and a local part
-#   (parameter elasticities, one per parameter–reaction pair). With $q$
-#   parameters and $r$ reactions, a model typically has $q \gg r$: there are
+#   (parameter elasticities, one per parameter–reaction pair). With $m$
+#   parameters and $r$ reactions, a model typically has $m \gg r$: there are
 #   $r$ distinct ways in which a steady state can be pushed, and every
 #   parameter is a combination of them. Kinetic parameters of the same
 #   reaction always produce proportional response columns.

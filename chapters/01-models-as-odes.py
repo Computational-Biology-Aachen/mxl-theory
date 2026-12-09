@@ -16,7 +16,7 @@
 #
 # Take a network of $n$ species and $r$ reactions. Write the species
 # concentrations as $x \in \mathbb{R}^n$, the parameters as
-# $p \in \mathbb{R}^q$ and the reaction rates as $v(x, p) \in \mathbb{R}^r$.
+# $p \in \mathbb{R}^m$ and the reaction rates as $v(x, p) \in \mathbb{R}^r$.
 # Each reaction $j$ changes species $i$ by a fixed number of molecules per
 # reaction event: its *stoichiometric coefficient* $N_{ij}$. This is negative
 # for a substrate, positive for a product and zero if the species takes no

@@ -28,37 +28,37 @@
 #
 # $$
 # \varnothing \xrightarrow{k_\mathrm{in}} S
-# \xrightarrow{v_\mathrm{max} S / (K_m + S)} P
+# \xrightarrow{V_\mathrm{max} S / (K_m + S)} P
 # \xrightarrow{k_\mathrm{out} P} \varnothing .
 # $$
 #
 # At steady state all three rates equal $k_\mathrm{in}$, so
 #
 # $$
-# S^* = \frac{K_m k_\mathrm{in}}{v_\mathrm{max} - k_\mathrm{in}}, \qquad
+# S^* = \frac{K_m k_\mathrm{in}}{V_\mathrm{max} - k_\mathrm{in}}, \qquad
 # P^* = \frac{k_\mathrm{in}}{k_\mathrm{out}},
 # $$ {#eq-gsa-steady-state}
 #
-# which exists only if the enzyme can keep up, $v_\mathrm{max} >
+# which exists only if the enzyme can keep up, $V_\mathrm{max} >
 # k_\mathrm{in}$. Our output is $Y = S^*$. It doesn't depend on
 # $k_\mathrm{out}$ at all, which makes $k_\mathrm{out}$ a useful *dummy*
 # parameter: every method should report it as irrelevant. At the reference
-# point $k_\mathrm{in} = 1$, $v_\mathrm{max} = 4$, $K_m = k_\mathrm{out} =
+# point $k_\mathrm{in} = 1$, $V_\mathrm{max} = 4$, $K_m = k_\mathrm{out} =
 # 1$, the scaled sensitivities (the response coefficients of @sec-mca) are
 #
 # $$
 # \frac{\partial \ln S^*}{\partial \ln K_m} = 1, \qquad
 # \frac{\partial \ln S^*}{\partial \ln k_\mathrm{in}}
-# = \frac{v_\mathrm{max}}{v_\mathrm{max} - k_\mathrm{in}} = \frac{4}{3}, \qquad
-# \frac{\partial \ln S^*}{\partial \ln v_\mathrm{max}}
-# = -\frac{v_\mathrm{max}}{v_\mathrm{max} - k_\mathrm{in}} = -\frac{4}{3}.
+# = \frac{V_\mathrm{max}}{V_\mathrm{max} - k_\mathrm{in}} = \frac{4}{3}, \qquad
+# \frac{\partial \ln S^*}{\partial \ln V_\mathrm{max}}
+# = -\frac{V_\mathrm{max}}{V_\mathrm{max} - k_\mathrm{in}} = -\frac{4}{3}.
 # $$ {#eq-gsa-local}
 #
-# A local analysis would rank $k_\mathrm{in}$ and $v_\mathrm{max}$ equally,
+# A local analysis would rank $k_\mathrm{in}$ and $V_\mathrm{max}$ equally,
 # slightly ahead of $K_m$. But both nonzero coefficients involving
-# $v_\mathrm{max} - k_\mathrm{in}$ change with the point at which they are
-# evaluated. @fig-gsa-why shows $S^*$ against $v_\mathrm{max}$: as
-# $v_\mathrm{max}$ approaches $k_\mathrm{in}$, the slope diverges, and how
+# $V_\mathrm{max} - k_\mathrm{in}$ change with the point at which they are
+# evaluated. @fig-gsa-why shows $S^*$ against $V_\mathrm{max}$: as
+# $V_\mathrm{max}$ approaches $k_\mathrm{in}$, the slope diverges, and how
 # close that is depends on $k_\mathrm{in}$. The effect of one parameter
 # depends on the value of another. Such an *interaction* is invisible to
 # derivatives taken one parameter at a time at a single point.
@@ -80,7 +80,7 @@ def s_star(p: np.ndarray) -> np.ndarray:
 
 # %%
 # | label: fig-gsa-why
-# | fig-cap: "Steady-state $S^*$ of the pathway against $v_\\mathrm{max}$, for three inflows $k_\\mathrm{in}$ (log–log axes, $K_m = 1$). Dashed: the tangent at the reference point, whose slope is the response coefficient $-4/3$ of @eq-gsa-local. The slope varies along each curve and between curves: the effect of $v_\\mathrm{max}$ depends on where it is evaluated and on the value of $k_\\mathrm{in}$."
+# | fig-cap: "Steady-state $S^*$ of the pathway against $V_\\mathrm{max}$, for three inflows $k_\\mathrm{in}$ (log–log axes, $K_m = 1$). Dashed: the tangent at the reference point, whose slope is the response coefficient $-4/3$ of @eq-gsa-local. The slope varies along each curve and between curves: the effect of $V_\\mathrm{max}$ depends on where it is evaluated and on the value of $k_\\mathrm{in}$."
 vmax = np.geomspace(1.6, 10, 200)
 fig, ax = plt.subplots(figsize=(6, 3.5))
 for k_in, colour in zip((0.5, 1.0, 1.5), ("C0", "C1", "C2"), strict=True):
@@ -93,7 +93,7 @@ ax.set(
     xscale="log",
     yscale="log",
     ylim=(0.05, 20),
-    xlabel=r"$v_\mathrm{max}$",
+    xlabel=r"$V_\mathrm{max}$",
     ylabel=r"$S^*$",
 )
 ax.legend(frameon=False)
@@ -132,7 +132,7 @@ plt.show()
 # $p_i = a_i (b_i / a_i)^{z_i}$ for log-uniform parameters. Here we use the
 # log-uniform box $p_i \in [p_{0,i} / f, \, f p_{0,i}]$ around the
 # reference point, with a factor $f = 1.8$ unless stated otherwise. It
-# keeps $v_\mathrm{max} > k_\mathrm{in}$ everywhere.
+# keeps $V_\mathrm{max} > k_\mathrm{in}$ everywhere.
 
 
 # %%
@@ -250,7 +250,7 @@ plt.show()
 # save evaluations, the steps are chained into *trajectories*: start at a
 # random grid point and move one parameter at a time, in random order, so
 # that $m + 1$ evaluations give one elementary effect per parameter. With
-# $r$ trajectories, the method costs $r(m + 1)$ evaluations and yields $r$
+# $Q$ trajectories, the method costs $Q(m + 1)$ evaluations and yields $Q$
 # effects per parameter, from which it reports three statistics:
 #
 # - $\mu_i$, the mean effect. Effects of opposite sign can cancel in it,
@@ -305,10 +305,10 @@ morris_table.round(3)
 # The dummy $k_\mathrm{out}$ has effects of exactly zero. The other three
 # all matter, and for all three $\sigma$ exceeds $\mu^*$. $K_m$ enters
 # @eq-gsa-steady-state as a factor, so the size of its effect depends on
-# the values of $k_\mathrm{in}$ and $v_\mathrm{max}$ (and, on the
-# log-uniform box, on $K_m$ itself). $k_\mathrm{in}$ and $v_\mathrm{max}$
+# the values of $k_\mathrm{in}$ and $V_\mathrm{max}$ (and, on the
+# log-uniform box, on $K_m$ itself). $k_\mathrm{in}$ and $V_\mathrm{max}$
 # have larger effects of opposite sign and the largest spread, because both
-# act through the difference $v_\mathrm{max} - k_\mathrm{in}$, which makes
+# act through the difference $V_\mathrm{max} - k_\mathrm{in}$, which makes
 # $S^*$ steep in one corner of the box (@fig-morris).
 
 # %%
@@ -528,11 +528,11 @@ print(f"sum of S1: {pathway_sobol['S1'].sum():.3f}")
 pathway_sobol.round(3)
 
 # %% [markdown]
-# $k_\mathrm{in}$ and $v_\mathrm{max}$ each explain about $30\,\%$ of the
+# $k_\mathrm{in}$ and $V_\mathrm{max}$ each explain about $30\,\%$ of the
 # variance on their own, $K_m$ about $11\,\%$, and $k_\mathrm{out}$
 # nothing. The first-order indices add up to less than three quarters, so
 # more than a quarter of the variance comes from interactions. Most of it
-# comes from the interaction between $k_\mathrm{in}$ and $v_\mathrm{max}$, whose
+# comes from the interaction between $k_\mathrm{in}$ and $V_\mathrm{max}$, whose
 # total indices exceed their first-order ones by about $0.24$. The ranking
 # agrees with the local coefficients of @eq-gsa-local, but the shares do
 # not, which raises the question of when local analysis gives the right
@@ -557,7 +557,7 @@ pathway_sobol.round(3)
 # coefficients and $\operatorname{Var}(\ln p_i)$, so with equal factors
 # $f$ for all parameters, the local prediction for the pathway is $S_i
 # \propto (\partial \ln S^* / \partial \ln p_i)^2$: $16/41 \approx 0.39$
-# for $k_\mathrm{in}$ and $v_\mathrm{max}$ and $9/41 \approx 0.22$ for
+# for $k_\mathrm{in}$ and $V_\mathrm{max}$ and $9/41 \approx 0.22$ for
 # $K_m$.
 #
 # Any smooth $g$ is approximately linear on a small enough box. The
@@ -567,7 +567,7 @@ pathway_sobol.round(3)
 # within $0.02$, and first- and total-order indices nearly coincide. At
 # $f = 1.8$, the case above, interactions take more than a quarter of the
 # variance. Close to $f = 2$, where the box almost reaches the boundary
-# $v_\mathrm{max} = k_\mathrm{in}$ of @eq-gsa-steady-state, $S^*$ is
+# $V_\mathrm{max} = k_\mathrm{in}$ of @eq-gsa-steady-state, $S^*$ is
 # dominated by a few extreme samples in one corner, interactions approach
 # half of the variance, and the local shares no longer describe it. Here
 # the ranking survives; with parameters that act in different regions of
@@ -708,7 +708,7 @@ comparison.round(3)
 #   every estimator in @eq-saltelli uses all rows, so one failure turns
 #   every index into NaN, and MxlPy reports it that way rather than
 #   silently returning zeros. Boxes that contain regions without a steady
-#   state, such as $v_\mathrm{max} < k_\mathrm{in}$ here, therefore need to
+#   state, such as $V_\mathrm{max} < k_\mathrm{in}$ here, therefore need to
 #   be avoided or handled in the output function.
 # - **Second-order indices.** The Saltelli design can also estimate the
 #   pairwise $S_{ij}$ at $N(2m + 2)$ evaluations; MxlPy computes only first-
@@ -728,7 +728,7 @@ comparison.round(3)
 # - Quasi-random Sobol sequences estimate the required integrals faster
 #   than random sampling or Latin hypercubes.
 # - Morris screening averages large finite-difference steps over
-#   $r(m + 1)$ evaluations. $\mu^*$ ranks importance, $\sigma$ flags
+#   $Q(m + 1)$ evaluations. $\mu^*$ ranks importance, $\sigma$ flags
 #   nonlinearity and interactions.
 # - Sobol indices decompose the output variance. $S_i$ is the share of a
 #   parameter on its own, $S_{T,i}$ the share including all interactions;

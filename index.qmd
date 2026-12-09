@@ -12,21 +12,136 @@ Chapters build on each other roughly in the order of the table of contents. Ever
 
 The planned chapters are listed in the [roadmap](https://github.com/Computational-Biology-Aachen/mxl-theory/blob/main/ROADMAP.md).
 
-## Notation
+## Notation {#sec-notation}
 
-| Symbol | Meaning |
-|---|---|
-| $x \in \mathbb{R}^n$ | state variables (concentrations or amounts) |
-| $p \in \mathbb{R}^q$ | parameters |
-| $v(x, p) \in \mathbb{R}^r$ | reaction rates (fluxes) |
-| $N \in \mathbb{R}^{n \times r}$ | stoichiometric matrix |
-| $J = \partial f / \partial x$ | Jacobian of the right-hand side $f$ |
-| $L$ | matrix whose rows span the conservation laws, $L N = 0$ |
-| $S = \partial x / \partial p$ | local (forward) sensitivities |
-| $w$ | cotangent: derivative of a loss with respect to an output |
-| $\lambda$ | adjoint state, pulled back from the cotangents |
+This table is the single source of truth for the book's notation. Every
+chapter adds the symbols it introduces. A few symbols are fixed for the
+whole book: $n$, $m$ and $r$ count species, parameters and reactions; $x$,
+$p$, $v$, $f$ and $N$ are the model of @eq-ode; $J$ is always the Jacobian,
+$L$ the conservation-law matrix and $\Lambda$ the link matrix; lowercase
+$j$ denotes steady-state fluxes. Other letters are reused where the
+literature does so and the context is clear; such *local* meanings hold
+only in the section given in the last column.
 
-Vectors are columns. A subscript $\cdot^*$ marks a steady state.
+Vectors are columns. A superscript $\cdot^*$ marks a steady state, a dot
+$\dot x$ a time derivative (except for the tangents of @sec-reverse), and
+$I$ an identity matrix.
+
+| Symbol | Meaning | Introduced in |
+|---|---|---|
+| $n$, $m$, $r$ | number of species, parameters, reactions | @sec-models |
+| $x \in \mathbb{R}^n$ | state variables (concentrations or amounts), entries $x_i$ | @sec-models |
+| $p \in \mathbb{R}^m$ | parameters, entries $p_j$ | @sec-models |
+| $v(x, p) \in \mathbb{R}^r$ | reaction rates (fluxes), entries $v_j$ | @sec-models |
+| $f(x, p) = N v$ | right-hand side of the ODE | @sec-models |
+| $N \in \mathbb{R}^{n \times r}$ | stoichiometric matrix, entries $N_{ij}$ | @sec-models |
+| $t$ | time | @sec-models |
+| $k$, $k_i$, $k_{-i}$ | rate constants | @sec-rate-laws |
+| $V_\mathrm{max}$, $K_m$ | maximal rate and Michaelis constant | @sec-rate-laws |
+| $s$ | substrate concentration in a single rate law | @sec-rate-laws |
+| $h$, $K$ | Hill coefficient and half-saturation constant (local) | @sec-rate-laws |
+| $\ell \in \mathbb{R}^{1 \times n}$ | one conservation law, $\ell N = 0$ | @sec-conservation |
+| $L$ | matrix whose rows span the conservation laws, $L N = 0$ | @sec-conservation |
+| $T$ | conserved total (pool size), $T = L x_0$ | @sec-models, @sec-newton |
+| $x_0$ | initial state | @sec-one-step |
+| $x^*$, $v^*$ | steady state and steady-state rates | @sec-steady-fluxes |
+| $K$ | matrix whose columns span $\ker N$ | @sec-steady-fluxes |
+| $\alpha$ | coordinates of a steady-state flux in $K$ (local) | @sec-steady-fluxes |
+| $J = \partial f / \partial x$ | Jacobian of the right-hand side | @sec-singular-jacobian |
+| $t_k$, $x_k$ | time grid and numerical solution, $x_k \approx x(t_k)$ | @sec-one-step |
+| $h$, $h_k$ | step size | @sec-one-step |
+| $s$, $a_{ij}$, $b_i$, $k_i$ | stages, coefficients and stage values of a Runge–Kutta method (local) | @sec-one-step |
+| $p$ | order of an integration method (local) | @sec-one-step |
+| $\lambda$, $\lambda_i$ | eigenvalue(s) of $J$ | @sec-stiffness |
+| $z = h \lambda$, $R(z)$ | scaled eigenvalue and stability function | @sec-stiffness |
+| $C$ | constant of the explicit step-size limit (local) | @sec-stiffness |
+| $\gamma$ | method-dependent constant of the Newton matrix $I - h \gamma J$ | @sec-stiffness |
+| $q$ | number of past values used by a BDF method (local) | @sec-stiffness |
+| $e_k$, $\mathrm{err}$ | local error estimate and its weighted norm | @sec-tolerances |
+| $\mathrm{rtol}$, $\mathrm{atol}_i$ | relative and absolute tolerances | @sec-tolerances |
+| $\rho$, $f_\mathrm{min}$, $f_\mathrm{max}$ | safety factor and step-change limits of the step controller (local) | @sec-tolerances |
+| $g(t, x)$ | event trigger function | @sec-events |
+| $\varepsilon$ | ratio of fast to slow timescales | @sec-singular-perturbation |
+| $x$, $y$ | slow and fast variables (local) | @sec-singular-perturbation |
+| $f$, $g$ | slow and fast right-hand sides (local) | @sec-singular-perturbation |
+| $h(x)$ | slow manifold (local) | @sec-singular-perturbation |
+| $\tau = t / \varepsilon$ | fast time (local) | @sec-singular-perturbation |
+| $E$, $S$, $C$, $P$ | enzyme, substrate, complex, product of the Michaelis–Menten mechanism | @sec-mm-qssa |
+| $e$, $s$, $c$, $p$ | their concentrations (local) | @sec-mm-qssa |
+| $e_0$, $s_0$ | total enzyme and initial substrate | @sec-mm-qssa |
+| $t_c$, $t_s$ | timescales of the initial layer and of substrate depletion | @sec-mm-validity |
+| $\bar s = s + c$ | total substrate | @sec-mm-validity |
+| $K_d$ | dissociation constant | @sec-rapid-equilibrium |
+| $N_s$, $N_f$, $v_s$, $v_f$ | stoichiometry and rates of slow and fast reactions | @sec-rapid-equilibrium |
+| $L_f$, $z = L_f x$ | conservation laws of the fast subnetwork and slow pool variables | @sec-rapid-equilibrium |
+| $\delta x$ | small perturbation of the state | @sec-linearisation |
+| $u_i$, $c_i$ | eigenvectors of $J$ and mode coefficients (local) | @sec-linearisation |
+| $\sigma \pm i \omega$ | real and imaginary part of a complex eigenvalue pair | @sec-linearisation |
+| $\alpha(J)$ | spectral abscissa, $\max_i \operatorname{Re} \lambda_i$ | @sec-linearisation |
+| $\varepsilon$, $\delta$ | radii in the definition of Lyapunov stability (local) | @sec-lyapunov |
+| $V(x)$ | Lyapunov function (local) | @sec-lyapunov |
+| $\tau$, $\Delta$ | trace and determinant of a $2 \times 2$ Jacobian (local) | @sec-classification |
+| $\Delta x_k$, $s_k$ | Newton step and damping factor | @sec-newton |
+| $F(x)$, $f_\mathrm{ind}$ | augmented steady-state system and its independent rows of $f$ | @sec-newton |
+| $d_0$, $\epsilon$, $t_\epsilon$ | initial distance, tolerance and time to reach it | @sec-simulate-ss |
+| $k_0$, $d$ | basal production and degradation rate of the self-activating gene | @sec-multistability |
+| $a$, $b$ | parameters of Sel'kov's model (local) | @sec-oscillations |
+| $\Delta t$ | length of a simulation segment | @sec-ss-mxlpy |
+| $G$ | grid values per parameter in a scan | @sec-ss-branch |
+| $\Delta p$ | parameter step | @sec-continuation |
+| $y = (x, p)$, $\tilde y$ | extended state of continuation and its predictor (local) | @sec-arclength |
+| $t_k$, $\Delta s$ | unit tangent of the branch and arclength step (local) | @sec-arclength |
+| $f_x$, $f_p$ | partial derivatives $\partial f / \partial x$, $\partial f / \partial p$ | @sec-arclength |
+| $u$, $\mu$ | normal-form coordinate and distance from the bifurcation | @sec-saddle-node |
+| $r$, $\theta$ | polar coordinates of the Hopf normal form (local) | @sec-hopf |
+| $\ell_1$ | first Lyapunov coefficient | @sec-hopf |
+| $b_\mathrm{H}$, $a_\mathrm{H}$, $\omega_\mathrm{H}$ | parameter values and frequency at a Hopf bifurcation | @sec-hopf, @sec-two-parameters |
+| $j = v(x^*(p), p)$ | steady-state fluxes, entries $j_l$ | @sec-mca |
+| $E = \partial v / \partial x$ | unscaled variable elasticities | @sec-elasticities |
+| $\Pi = \partial v / \partial p$ | unscaled parameter elasticities | @sec-elasticities |
+| $\varepsilon^i_k$, $\pi^i_p$ | scaled variable and parameter elasticities | @sec-elasticities |
+| $D_v$, $D_x$, $D_j$ | diagonal matrices of $v$, $x$, $j$ | @sec-elasticities, @sec-control-coefficients |
+| $n_i$ | reaction order in a mass-action rate law (local) | @sec-elasticities |
+| $\rho$, $\rho_i$ | disequilibrium ratio | @sec-elasticities |
+| $e_i$, $g_i(x)$ | enzyme activity of reaction $i$ and the rest of its rate law, $v_i = e_i g_i(x)$ | @sec-elasticities |
+| $R^y_p$ | response coefficient of output $y$ to parameter $p$ | @sec-control-coefficients |
+| $n_0$, $N_R$ | $\operatorname{rank} N$ and the independent rows of $N$ | @sec-control-coefficients |
+| $\Lambda$ | link matrix, $N = \Lambda N_R$ | @sec-control-coefficients |
+| $M = N_R E \Lambda$ | reduced Jacobian | @sec-control-coefficients |
+| $C^x$, $C^j$ | unscaled concentration and flux control coefficients | @sec-control-coefficients |
+| $\hat C^x$, $\hat C^j$ | scaled control coefficients | @sec-control-coefficients |
+| $X_0$ | external (fixed) substrate | @sec-control-coefficients |
+| $\mathbf{1}$, $\kappa$ | vector of ones; common scaling factor of all enzymes | @sec-mca-theorems |
+| $\delta_{kk'}$ | Kronecker delta | @sec-mca-theorems |
+| $S = \partial x / \partial p$ | local (forward) sensitivities, $S(t) \in \mathbb{R}^{n \times m}$, columns $s_j$ | @sec-what |
+| $\mathcal{L}$ | scalar loss | @sec-what |
+| $t_i$, $K$ | observation times and their number; number of solver steps in @sec-tape (local) | @sec-what |
+| $g_i$ | loss contribution of observation $i$ (local) | @sec-what |
+| $w$, $w_i$ | cotangent: derivative of a loss with respect to an output | @sec-what |
+| $y$, $\delta p$, $e_j$ | stacked outputs, parameter perturbation, $j$-th unit vector (local) | @sec-what |
+| $h$, $\delta$ | finite-difference step and error of each evaluation (local) | @sec-fd |
+| $\varepsilon$ | machine precision (local) | @sec-fd |
+| $\dot u$, $\bar u$ | tangent and adjoint of a quantity $u$ in automatic differentiation | @sec-reverse |
+| $d$ | data target in the two-step example (local) | @sec-reverse |
+| $\Phi_k$, $\Phi_k'$ | one solver step and its Jacobian | @sec-tape |
+| $\lambda_k$, $\lambda(t)$ | adjoint state, pulled back from the cotangents | @sec-tape, @sec-continuous |
+| $\mu$ | adjoint quadrature, or steady-state adjoint in @sec-ss-sens (local) | @sec-continuous |
+| $c$ | number of checkpoints (local) | @sec-checkpoint |
+| $V$, $W$, $b$, $H$ | weights, bias and hidden width of the neural-network test model (local) | @sec-cost |
+| $p_0$ | reference parameter set | @sec-global-sensitivity |
+| $Y = g(p)$ | scalar output of a global analysis | @sec-gsa-why, @sec-gsa-setting |
+| $a_i$, $b_i$, $f$ | bounds of the parameter box and its width factor (local) | @sec-gsa-setting |
+| $z \in [0, 1]^m$ | point of the unit cube | @sec-gsa-setting |
+| $N$ | number of samples (local) | @sec-sampling |
+| $\mathrm{EE}_i$, $\Delta$, $\ell$ | elementary effect, Morris step and number of grid levels (local) | @sec-morris |
+| $Q$ | number of Morris trajectories | @sec-morris |
+| $\mu_i$, $\mu^*_i$, $\sigma_i$ | mean, mean absolute value and standard deviation of the elementary effects | @sec-morris |
+| $Z_i$, $Z_{\sim i}$ | random parameters on the unit cube; all except $Z_i$ | @sec-sobol |
+| $V$, $V_i$, $V_{ij}$ | output variance and its ANOVA components (local) | @sec-sobol |
+| $g_0$, $g_i$, $g_{ij}$ | terms of the ANOVA decomposition (local) | @sec-sobol |
+| $S_i$, $S_{T,i}$ | first- and total-order Sobol indices | @sec-sobol |
+| $a$, $b$ | constants of the Ishigami function (local) | @sec-sobol |
+| $A$, $B$, $A_B^{(i)}$ | Saltelli sample matrices | @sec-saltelli |
 
 ## Running the code
 

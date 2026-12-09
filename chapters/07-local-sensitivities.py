@@ -34,8 +34,8 @@
 # data at times $t_1, \dots, t_K$:
 #
 # $$
-# L(p) = \sum_{i=1}^K g_i\bigl(x(t_i; p)\bigr), \qquad
-# \frac{\mathrm{d}L}{\mathrm{d}p} = \sum_{i=1}^K w_i^\top S(t_i), \qquad
+# \mathcal{L}(p) = \sum_{i=1}^K g_i\bigl(x(t_i; p)\bigr), \qquad
+# \frac{\mathrm{d}\mathcal{L}}{\mathrm{d}p} = \sum_{i=1}^K w_i^\top S(t_i), \qquad
 # w_i = \frac{\partial g_i}{\partial x}\Big|_{x(t_i)}.
 # $$ {#eq-loss-gradient}
 #
@@ -101,7 +101,7 @@ draw_matrix(axs[1], 8, 4, lambda i, j: i == 5, COTANGENT, "reverse: one row\n(VJ
 axs[1].text(4.2, 2.5, r"$w = e_6$", ha="left", va="center", fontsize=9)
 draw_matrix(axs[2], 1, 4, lambda i, j: True, COTANGENT, "loss gradient:\none row")
 axs[2].set_ylim(-3.6, 4.6)
-axs[2].text(2, -1.0, r"$\mathrm{d}L / \mathrm{d}p$", ha="center", fontsize=9)
+axs[2].text(2, -1.0, r"$\mathrm{d}\mathcal{L} / \mathrm{d}p$", ha="center", fontsize=9)
 for ax in axs[:2]:
     ax.text(2, -0.6, r"parameters $p$ ($m$)", ha="center", fontsize=8, color="0.3")
     ax.text(
@@ -404,7 +404,7 @@ plt.show()
 # and a squared error against a target $d$:
 #
 # $$
-# x_1 = x_0 - h k x_0, \qquad x_2 = x_1 - h k x_1, \qquad L = (x_2 - d)^2.
+# x_1 = x_0 - h k x_0, \qquad x_2 = x_1 - h k x_1, \qquad \mathcal{L} = (x_2 - d)^2.
 # $$ {#eq-two-steps}
 #
 # A program evaluates this as a sequence of elementary operations. Reverse
@@ -480,16 +480,16 @@ pd.DataFrame(
 # %% [markdown]
 # Read the table top to bottom for forward mode. The tangent column starts
 # with $\dot k = 1$, $\dot x_0 = 0$, and each row combines the tangents of its
-# inputs with its local partials. The last row is $\mathrm{d}L/\mathrm{d}k$.
-# To get $\mathrm{d}L / \mathrm{d}x_0$ as well, we would need a second sweep
+# inputs with its local partials. The last row is $\mathrm{d}\mathcal{L}/\mathrm{d}k$.
+# To get $\mathrm{d}\mathcal{L} / \mathrm{d}x_0$ as well, we would need a second sweep
 # with the seed $\dot x_0 = 1$.
 #
 # Read it bottom to top for reverse mode. The adjoint column starts at
-# $\bar L = 1$. Each row passes its adjoint back to its inputs, weighted by
+# $\bar{\mathcal{L}} = 1$. Each row passes its adjoint back to its inputs, weighted by
 # the local partials. A node that feeds several others (here $k$ and $x_1$)
 # collects contributions from each. One sweep gives the adjoints of *all*
-# inputs: $\bar k = \mathrm{d}L/\mathrm{d}k$ agrees with the last tangent,
-# and $\bar x_0 = \mathrm{d}L / \mathrm{d}x_0$ comes for free.
+# inputs: $\bar k = \mathrm{d}\mathcal{L}/\mathrm{d}k$ agrees with the last tangent,
+# and $\bar x_0 = \mathrm{d}\mathcal{L} / \mathrm{d}x_0$ comes for free.
 
 # %%
 assert np.isclose(adjoint["k"], tangent["L"])
@@ -497,7 +497,7 @@ assert np.isclose(adjoint["k"], tangent["L"])
 # %%
 # | label: fig-graph
 # | echo: false
-# | fig-cap: "The computation of @eq-two-steps as a graph. Top: forward mode pushes the tangent of one input ($\\dot k = 1$) along the arrows, left to right. Bottom: reverse mode pulls the cotangent of the output ($\\bar L = 1$) against the arrows, right to left, and in one sweep reaches every input. Small grey numbers are the local partial derivatives stored on the tape; the number under each node is its tangent or adjoint."
+# | fig-cap: "The computation of @eq-two-steps as a graph. Top: forward mode pushes the tangent of one input ($\\dot k = 1$) along the arrows, left to right. Bottom: reverse mode pulls the cotangent of the output ($\\bar{\\mathcal{L}} = 1$) against the arrows, right to left, and in one sweep reaches every input. Small grey numbers are the local partial derivatives stored on the tape; the number under each node is its tangent or adjoint."
 positions = {
     "k": (0, 1.6),
     "x0": (0, 0),
@@ -594,7 +594,7 @@ plt.show()
 #
 # $$
 # \lambda_k = \Phi_k'^{\top} \lambda_{k+1}, \qquad
-# \frac{\mathrm{d}L}{\mathrm{d}p} = \sum_{k=0}^{K-1} \lambda_{k+1}^\top
+# \frac{\mathrm{d}\mathcal{L}}{\mathrm{d}p} = \sum_{k=0}^{K-1} \lambda_{k+1}^\top
 # \frac{\partial \Phi_k}{\partial p}.
 # $$ {#eq-pullback}
 #
@@ -612,8 +612,8 @@ plt.show()
 # $$ {#eq-pairing}
 #
 # The number $\lambda_k^\top \delta x_k$ is the same at every step. At the end
-# it is $w^\top \delta x_K = \delta L$, the change in the loss. At the start it
-# is $\lambda_0^\top \delta x_0$. So $\lambda_0$ is the gradient of $L$ with
+# it is $w^\top \delta x_K = \delta \mathcal{L}$, the change in the loss. At the start it
+# is $\lambda_0^\top \delta x_0$. So $\lambda_0$ is the gradient of $\mathcal{L}$ with
 # respect to the initial state, valid for *every* perturbation $\delta x_0$
 # at once.
 #
@@ -714,7 +714,7 @@ assert np.allclose(grad_x0, fd_x0, atol=1e-8) and np.allclose(grad_p, fd_p, atol
 
 # %%
 # | label: fig-tape
-# | fig-cap: "Pushforward and pullback along an explicit-Euler solve of the Michaelis–Menten chain (grey dots: the stored states $x_k$, the tape). Left: at four steps, the tangent $\\delta x_k$ (blue arrow), pushed forward from $\\delta x_0$, and the cotangent $\\lambda_k$ (orange level lines), pulled back from $\\lambda_K = (0, 1)$, the gradient of $L = y(T)$. Both change size and direction along the way, but the arrow always crosses the same number of lines. Right: the lengths $\\|\\delta x_k\\|$ and $\\|\\lambda_k\\|$ change, while their pairing $\\lambda_k^\\top \\delta x_k$ stays constant."
+# | fig-cap: "Pushforward and pullback along an explicit-Euler solve of the Michaelis–Menten chain (grey dots: the stored states $x_k$, the tape). Left: at four steps, the tangent $\\delta x_k$ (blue arrow), pushed forward from $\\delta x_0$, and the cotangent $\\lambda_k$ (orange level lines), pulled back from $\\lambda_K = (0, 1)$, the gradient of $\\mathcal{L} = y(T)$. Both change size and direction along the way, but the arrow always crosses the same number of lines. Right: the lengths $\\|\\delta x_k\\|$ and $\\|\\lambda_k\\|$ change, while their pairing $\\lambda_k^\\top \\delta x_k$ stays constant."
 dx = [np.array([0.6, 0.8])]
 for k in range(N_STEPS):
     dx.append(dx[-1] + H_EULER * mm_jac(tape_mm[k], P_MM) @ dx[-1])
@@ -789,7 +789,7 @@ plt.show()
 # $$
 # \dot\lambda = -J(x(t))^\top \lambda, \qquad
 # \lambda(t_i^-) = \lambda(t_i^+) + w_i, \qquad
-# \frac{\mathrm{d}L}{\mathrm{d}p} = \int_0^{t_K} \lambda^\top
+# \frac{\mathrm{d}\mathcal{L}}{\mathrm{d}p} = \int_0^{t_K} \lambda^\top
 #   \frac{\partial f}{\partial p} \, \mathrm{d}t
 #   + \lambda(0)^\top \frac{\partial x_0}{\partial p}.
 # $$ {#eq-continuous-adjoint}
@@ -862,7 +862,7 @@ assert np.allclose(grad_p_ca, grad_p_exact, atol=1e-7)
 
 # %%
 # | label: fig-continuous-adjoint
-# | fig-cap: "The continuous adjoint for $L = \\sum_i w_i^\\top x(t_i)$ on the linear chain. Top: forward solution with the four observation times. Bottom: the adjoint $\\lambda(t)$, solved backwards from $t = 4$. It jumps by $w_i$ at each observation and relaxes between them according to $\\dot\\lambda = -J^\\top \\lambda$. Its value at $t = 0$ is the gradient of $L$ with respect to $x_0$ and $y_0$."
+# | fig-cap: "The continuous adjoint for $\\mathcal{L} = \\sum_i w_i^\\top x(t_i)$ on the linear chain. Top: forward solution with the four observation times. Bottom: the adjoint $\\lambda(t)$, solved backwards from $t = 4$. It jumps by $w_i$ at each observation and relaxes between them according to $\\dot\\lambda = -J^\\top \\lambda$. Its value at $t = 0$ is the gradient of $\\mathcal{L}$ with respect to $x_0$ and $y_0$."
 t_fine = np.linspace(0, T_OBS[-1], 200)
 fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6, 4.5), sharex=True)
 ax1.plot(t_fine, chain_exact(t_fine, P_CHAIN), label=["$x$", "$y$"])

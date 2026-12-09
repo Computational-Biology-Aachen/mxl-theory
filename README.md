@@ -9,6 +9,7 @@ An online companion book on the theory behind [MxlPy](https://github.com/Computa
 - All code executes at build time (jax, torch, native solvers included), and readers see static results. `freeze: auto` only speeds up local re-renders; `_freeze/` is not committed, so CI executes every chapter from scratch.
 - Output is HTML on GitHub Pages plus a PDF.
 - In-browser cells (Pyodide / marimo islands) are optional, and only for numpy/scipy/sympy demos.
+- Notation: the table in `index.qmd` (*Notation*) is the single source of truth. Every chapter must add the symbols it introduces to it, and reuse its symbols rather than inventing new ones.
 - Fallback toolchain: Jupyter Book 2 (MyST). Ruled out: marimo (no book, citation or equation-numbering support) and MkDocs-Material (in maintenance mode, no book features).
 
 Overlap with [practical-ode-integration](https://github.com/marvinvanaalst/practical-ode-integration) (integration methods, sensitivities) is deliberate: each book stands on its own.

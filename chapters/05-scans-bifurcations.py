@@ -68,8 +68,8 @@
 #   bifurcation, $x^*(p)$ can change steeply (by @eq-ift, $\partial x^* /
 #   \partial p$ grows without bound as $J$ becomes singular), and a uniform
 #   grid undersamples exactly the interesting region.
-# - **Dimension.** A Cartesian grid with $m$ values per parameter costs
-#   $m^k$ steady-state computations for $k$ parameters. Two parameters are
+# - **Dimension.** A Cartesian grid with $G$ values per parameter costs
+#   $G^m$ steady-state computations for $m$ parameters. Two parameters are
 #   affordable; for more, a scan is the wrong tool, and the local
 #   sensitivities of @sec-local-sensitivities or the sampling-based global
 #   methods of @sec-global-sensitivity take over.
