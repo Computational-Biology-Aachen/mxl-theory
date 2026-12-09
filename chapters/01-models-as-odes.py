@@ -79,7 +79,7 @@
 # $K_m$ is the substrate concentration at half-maximal rate. @eq-mm follows
 # from mass-action kinetics of the enzyme–substrate complex, under the
 # assumption that the complex is in quasi-steady state. That timescale
-# argument is the subject of a later chapter. A reversible version that
+# argument is the subject of @sec-mm-qssa. A reversible version that
 # respects thermodynamics (via the Haldane relation [@haldane1930]) appears
 # whenever a reaction runs close to equilibrium.
 #

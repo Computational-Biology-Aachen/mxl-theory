@@ -237,7 +237,7 @@ plt.show()
 # equilibration $A \rightleftharpoons B$) and $-1/2$ (the slow drain of the
 # shared pool). For large $k$ the trajectory hardly depends on $k$ at all:
 # $A$ and $B$ stay equal and rise towards 1. That is the quasi-steady-state
-# picture taken up in a later chapter. Explicit Euler, though, is stable
+# picture taken up in @sec-timescales. Explicit Euler, though, is stable
 # only for $h < 2 / |\lambda_\mathrm{fast}| \approx 1/k$
 # (@fig-explicit-implicit).
 

@@ -63,9 +63,10 @@
 # applies. What the likelihood adds is an interpretation. Its *value* has a
 # meaning: differences in $\mathcal{L}$ between parameter sets, or between
 # models, are log-ratios of probabilities, which later chapters turn into
-# confidence intervals, posterior distributions and model-selection
-# criteria. A heuristic loss has a minimum, but differences in it have no
-# such calibration.
+# confidence intervals (@sec-identifiability), posterior distributions
+# (@sec-bayesian) and model-selection criteria (@sec-model-selection).
+# A heuristic loss has a minimum, but differences in it have no such
+# calibration.
 #
 # ## Least squares is Gaussian maximum likelihood {#sec-gaussian-ml}
 #
