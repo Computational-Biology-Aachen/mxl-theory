@@ -23,6 +23,7 @@ book:
         - chapters/05-scans-bifurcations.py
         - chapters/06-mca.py
         - chapters/07-local-sensitivities.py
+        - chapters/08-global-sensitivity.py
     - references.qmd
 
 bibliography: references.bib

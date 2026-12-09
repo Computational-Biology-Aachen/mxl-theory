@@ -73,7 +73,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 - **Prerequisites:** 4 (and 2 for the adjoint section).
 - **MxlPy:** `forward-sensitivities`, `adjoint-sensitivities`.
 
-### 8. Global sensitivity analysis — should · planned
+### 8. Global sensitivity analysis — should · drafted
 - **Goal:** sensitivity across the whole parameter space, not only near one point.
 - **Concepts:** Morris screening, Sobol indices, sampling design, when local analysis is enough.
 - **Prerequisites:** 7.

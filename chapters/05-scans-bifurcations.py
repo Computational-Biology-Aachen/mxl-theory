@@ -71,8 +71,8 @@
 # - **Dimension.** A Cartesian grid with $m$ values per parameter costs
 #   $m^k$ steady-state computations for $k$ parameters. Two parameters are
 #   affordable; for more, a scan is the wrong tool, and the local
-#   sensitivities of @sec-local-sensitivities or sampling-based global
-#   methods take over.
+#   sensitivities of @sec-local-sensitivities or the sampling-based global
+#   methods of @sec-global-sensitivity take over.
 #
 # Independence is a strength (parallelism, reproducibility) and a weakness.
 # If the model has several steady states, every point answers the question
