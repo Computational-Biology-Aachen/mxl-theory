@@ -240,6 +240,16 @@ $I$ an identity matrix.
 | $\Psi_\mathrm{HR}$, $\Psi_\mathrm{BF}$ | Hunter–Reiner and Buzzi-Ferraris discrimination criteria | @sec-oed-discrimination |
 | $\Delta \hat y_{ab}$, $\Sigma_\eta$ | prediction differences of two models and the noise covariance | @sec-oed-discrimination |
 | $\Sigma_{\hat y, a}$ | delta-method covariance of model $a$'s predictions | @sec-oed-discrimination |
+| $c_i$ | number of label positions (e.g. carbon atoms) of species $i$ | @sec-isotopomers |
+| $b \in \{0, 1\}^{c_i}$ | label pattern (local) | @sec-isotopomers |
+| $x_{i,b}$, $\phi_{i,b}$ | concentration and fraction of the isotopomer of species $i$ with pattern $b$ | @sec-isotopomers |
+| $\mathcal{A}_r$ | atom map of reaction $r$: source position of each product position | @sec-isotopomers |
+| $s$ | number of labelled substrates of a reaction (local) | @sec-isotopomer-expansion |
+| $q_{i,k}$ | positional enrichment: fraction of species $i$ labelled at position $k$ | @sec-label-observables |
+| $\bar\phi_{i,a}$ | mass isotopomer fraction of species $i$ with $a$ labelled positions | @sec-label-observables |
+| $k_\mathrm{A}$, $k_\mathrm{B}$, $k_\mathrm{in}$, $k_\mathrm{out}$ | rate constants of the two-route example (local) | @sec-label-example |
+| $\mathrm{src}(r, k)$ | species and position that position $k$ receives in reaction $r$ | @sec-linear-labels |
+| $r \to i$, $r \leftarrow i$ | reactions producing and consuming species $i$ (in sums) | @sec-linear-labels |
 
 ## Running the code
 

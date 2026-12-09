@@ -153,6 +153,6 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 
 ## Appendices — nice
 
-- **A. Isotope label models:** isotopomer expansion, labels as extra observables. MxlPy: `label-models`, `label_map.py`, `linear_label_map.py`.
+- **A. Isotope label models · drafted:** isotopomer expansion, labels as extra observables. MxlPy: `label-models`, `label_map.py`, `linear_label_map.py`.
 - **B. Compartments and units:** volumes, amounts vs concentrations, unit inference. MxlPy: `compartmentalisation`, `units.py`.
 - **C. Notation and linear-algebra refresher.**

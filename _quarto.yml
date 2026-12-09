@@ -41,6 +41,8 @@ book:
       chapters:
         - chapters/18-experimental-design.py
     - references.qmd
+  appendices:
+    - chapters/appendix-a-label-models.py
 
 bibliography: references.bib
 
