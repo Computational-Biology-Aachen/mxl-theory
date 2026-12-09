@@ -169,6 +169,21 @@ $I$ an identity matrix.
 | $n_c$, $p_c$, $\mathcal{L}_c$ | number of conditions; parameters and loss of condition $c$ | @sec-fit-conditions |
 | $\varphi_c$, $\lambda_\mathrm{reg}$ | log fold-change in condition $c$ and L1 penalty strength | @sec-fit-conditions |
 | $\bar p$, $\beta_c$, $\Omega$ | population parameters, random effects and their covariance | @sec-fit-conditions |
+| $\operatorname{pr}(p)$, $\operatorname{pr}(p \mid y)$, $\operatorname{pr}(y)$ | prior, posterior and evidence | @sec-bayes-theorem |
+| $\hat p_\mathrm{MAP}$ | maximum-a-posteriori estimate | @sec-bayes-theorem |
+| $\operatorname{pr}_\theta$, $\operatorname{pr}_p$ | density of the same distribution in $\theta$ and in $p$ (local) | @sec-priors |
+| $p^{[i]}$ | $i$-th sample (draw or particle) of a distribution | @sec-mcmc |
+| $q(p' \mid p)$, $\alpha_\mathrm{MH}$ | proposal density and acceptance probability of Metropolis–Hastings (local) | @sec-mcmc |
+| $n_d$, $n_\mathrm{ch}$ | draws per chain and number of chains | @sec-mcmc, @sec-mcmc-diagnostics |
+| $\hat R$, $\mathrm{ESS}$ | convergence diagnostic and effective sample size | @sec-mcmc-diagnostics |
+| $W$, $B$ | mean within-chain variance and variance of the chain means (local) | @sec-mcmc-diagnostics |
+| $\mathrm{ac}(\tau)$ | autocorrelation of the chains at lag $\tau$ (local) | @sec-mcmc-diagnostics |
+| $s_y$ | unknown scale factor of relative measurements (local) | @sec-smc |
+| $\zeta$, $\zeta_k$, $n_\zeta$ | tempering exponent, its value in stage $k$ and the number of stages | @sec-smc |
+| $\operatorname{pr}_\zeta(p)$ | tempered posterior $\propto \operatorname{pr}(y \mid p)^\zeta \operatorname{pr}(p)$ | @sec-smc |
+| $n_\mathrm{p}$, $W_i$ | number of particles and importance weight of particle $i$ (local) | @sec-smc |
+| $\mathcal{L}_\mathrm{prof}(p_j)$ | profile likelihood of parameter $p_j$ | @sec-posterior-profile |
+| $\Sigma_{\sim j}$ | covariance of all parameters except $p_j$, given $p_j$ | @sec-posterior-profile |
 
 ## Running the code
 

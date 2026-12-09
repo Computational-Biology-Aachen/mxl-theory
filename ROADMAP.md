@@ -99,7 +99,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 - **Prerequisites:** 7, 9.
 - **MxlPy:** `fitting`, `fitting-lab`, `condition-specific-parameters`, `time-dependent-inputs`, `fit/_joint_mixed.py`, `minimizers/`.
 
-### 11. Bayesian inference — must · planned
+### 11. Bayesian inference — must · drafted
 - **Goal:** turn point estimates into posterior distributions.
 - **Concepts:** priors, MCMC, SMC, convergence diagnostics, how the posterior relates to profile likelihood.
 - **Prerequisites:** 9, 10.
