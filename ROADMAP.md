@@ -87,7 +87,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 - **Prerequisites:** 1.
 - **MxlPy:** `fit/losses.py`, `fuzzy_fitting`.
 
-### 10. Optimisation for fitting · planned
+### 10. Optimisation for fitting · drafted
 - **Goal:** how parameters are actually estimated.
 - **Concepts:**
   - gradient-free vs gradient-based methods; Gauss–Newton and Levenberg–Marquardt;

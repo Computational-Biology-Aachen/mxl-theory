@@ -27,6 +27,7 @@ book:
     - part: "Inference"
       chapters:
         - chapters/09-likelihoods.py
+        - chapters/10-fitting.py
     - references.qmd
 
 bibliography: references.bib

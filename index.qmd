@@ -135,7 +135,7 @@ $I$ an identity matrix.
 | $N$ | number of samples (local) | @sec-sampling |
 | $\mathrm{EE}_i$, $\Delta$, $\ell$ | elementary effect, Morris step and number of grid levels (local) | @sec-morris |
 | $Q$ | number of Morris trajectories | @sec-morris |
-| $\mu_i$, $\mu^*_i$, $\sigma_i$ | mean, mean absolute value and standard deviation of the elementary effects | @sec-morris |
+| $\mu_i$, $\mu^*_i$, $\sigma_i$ | mean, mean absolute value and standard deviation of the elementary effects (local) | @sec-morris |
 | $Z_i$, $Z_{\sim i}$ | random parameters on the unit cube; all except $Z_i$ | @sec-sobol |
 | $V$, $V_i$, $V_{ij}$ | output variance and its ANOVA components (local) | @sec-sobol |
 | $g_0$, $g_i$, $g_{ij}$ | terms of the ANOVA decomposition (local) | @sec-sobol |
@@ -156,6 +156,19 @@ $I$ an identity matrix.
 | $c$, $\nu$ | threshold of Huber's loss and degrees of freedom of Student's $t$ (local) | @sec-robust |
 | $y_\mathrm{LOD}$ | limit of detection | @sec-censoring |
 | $\mathrm{ac}(\tau)$, $\tau_\mathrm{max}$, $Q_\mathrm{LB}$ | residual autocorrelation at lag $\tau$, largest lag, Ljung–Box statistic (local) | @sec-residuals |
+| $\chi(p)$ | vector of standardised residuals $\chi_i$ | @sec-fit-objective |
+| $S_\chi = \partial \chi / \partial p$ | residual Jacobian, $S_\chi \in \mathbb{R}^{n_y \times m}$ | @sec-fit-objective |
+| $\nabla \mathcal{L}$, $\nabla^2 \mathcal{L}$ | gradient and Hessian of the loss | @sec-fit-objective |
+| $p^{(k)}$, $\Delta p^{(k)}$ | iterate and search direction of an optimiser (step length $s_k$ as in @sec-newton) | @sec-gradient-based |
+| $H^{(k)}$ | quasi-Newton approximation of $\nabla^2 \mathcal{L}$ | @sec-gradient-based |
+| $\lambda_\mathrm{LM}$ | damping parameter of Levenberg–Marquardt | @sec-gradient-based |
+| $\theta = \log p$ | log-transformed parameters | @sec-fit-objective, @sec-fit-transform |
+| $a$, $\omega$ | decay rate and angular frequency of the damped oscillator (local) | @sec-multistart |
+| $n_s$, $f_\mathrm{hit}$ | number of starts and fraction reaching the best optimum (local) | @sec-multistart |
+| $u(t)$, $t_\mathrm{on}$ | time-dependent input and its switch time (local) | @sec-fit-inputs |
+| $n_c$, $p_c$, $\mathcal{L}_c$ | number of conditions; parameters and loss of condition $c$ | @sec-fit-conditions |
+| $\varphi_c$, $\lambda_\mathrm{reg}$ | log fold-change in condition $c$ and L1 penalty strength | @sec-fit-conditions |
+| $\bar p$, $\beta_c$, $\Omega$ | population parameters, random effects and their covariance | @sec-fit-conditions |
 
 ## Running the code
 
