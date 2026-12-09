@@ -44,6 +44,7 @@ book:
   appendices:
     - chapters/appendix-a-label-models.py
     - chapters/appendix-b-compartments-units.py
+    - chapters/appendix-c-linear-algebra.py
 
 bibliography: references.bib
 

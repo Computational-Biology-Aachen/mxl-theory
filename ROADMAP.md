@@ -155,4 +155,4 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 
 - **A. Isotope label models · drafted:** isotopomer expansion, labels as extra observables. MxlPy: `label-models`, `label_map.py`, `linear_label_map.py`.
 - **B. Compartments and units · drafted:** volumes, amounts vs concentrations, unit inference. MxlPy: `compartmentalisation`, `units.py`.
-- **C. Notation and linear-algebra refresher.**
+- **C. Notation and linear-algebra refresher · drafted:** conventions (layout, transposes, norms, logarithms; symbols stay in the notation table of the preface), rank and null spaces, linear solves, eigenvalues and the matrix exponential, positive-definite matrices and Cholesky, determinant and trace, SVD and condition numbers, least squares and the pseudo-inverse.

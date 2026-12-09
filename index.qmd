@@ -120,7 +120,7 @@ $I$ an identity matrix.
 | $w$, $w_i$ | cotangent: derivative of a loss with respect to an output | @sec-what |
 | $y$, $\delta p$, $e_j$ | stacked outputs, parameter perturbation, $j$-th unit vector (local) | @sec-what |
 | $h$, $\delta$ | finite-difference step and error of each evaluation (local) | @sec-fd |
-| $\varepsilon$ | machine precision (local) | @sec-fd |
+| $\varepsilon$ | machine precision (local) | @sec-fd, @sec-la-svd |
 | $\dot u$, $\bar u$ | tangent and adjoint of a quantity $u$ in automatic differentiation | @sec-reverse |
 | $d$ | data target in the two-step example (local) | @sec-reverse |
 | $\Phi_k$, $\Phi_k'$ | one solver step and its Jacobian | @sec-tape |
@@ -151,7 +151,7 @@ $I$ an identity matrix.
 | $\chi_i$, $\chi^2$ | standardised residual $(\hat y_i - y_i) / \sigma_i$ and $\sum_i \chi_i^2$ | @sec-gaussian-ml |
 | $\mathrm{RSS}$ | residual sum of squares $\sum_i (\hat y_i - y_i)^2$ | @sec-gaussian-ml |
 | $\sigma_\mathrm{abs}$, $\sigma_\mathrm{rel}$ | absolute and relative part of the noise | @sec-relative-noise |
-| $\xi$ | standard normal random variable (local) | @sec-relative-noise |
+| $\xi$ | standard normal random variable or vector (local) | @sec-relative-noise, @sec-la-cholesky |
 | $g(\chi)$, $g'(\chi)$ | loss of one standardised residual and its influence (local) | @sec-robust |
 | $c$, $\nu$ | threshold of Huber's loss and degrees of freedom of Student's $t$ (local) | @sec-robust |
 | $y_\mathrm{LOD}$ | limit of detection | @sec-censoring |
@@ -257,6 +257,19 @@ $I$ an identity matrix.
 | $\tilde k_i$ | rate factor: kinetic constant acting on an amount | @sec-volume-rate-laws |
 | $\mathsf{N}$, $\mathsf{L}$, $\mathsf{T}$ | base dimensions amount, length and time | @sec-units |
 | $[q]$, $\operatorname{dim}(q)$ | unit of a quantity $q$ and its vector of dimension exponents | @sec-units |
+| $A$, $B$, $a$, $b$, $k \times l$ | generic matrices and vectors, and matrix sizes (local) | @sec-linear-algebra |
+| $A^\top$, $A^{-1}$, $A^+$ | transpose, inverse and pseudo-inverse | @sec-la-conventions, @sec-la-least-squares |
+| $\operatorname{diag}(a)$, $a \odot b$ | diagonal matrix with the entries of $a$; elementwise product | @sec-la-conventions |
+| $\ker A$, $\operatorname{rank} A$, $\operatorname{tr} A$, $\det A$ | null space, rank, trace and determinant | @sec-la-conventions |
+| $\lVert a \rVert$ | Euclidean norm; largest singular value for a matrix | @sec-la-conventions |
+| $P_\mathrm{LU}$, $L_\mathrm{LU}$, $U_\mathrm{LU}$ | permutation and triangular factors of an LU factorisation | @sec-la-solve |
+| $U$ | matrix whose columns are the eigenvectors $u_i$ (local) | @sec-la-eigen |
+| $e^{A t}$ | matrix exponential | @sec-la-expm |
+| $c$, $\phi$ | $\chi^2$ quantile bounding a confidence ellipsoid and angle on its boundary (local) | @sec-la-spd, @sec-la-cholesky |
+| $G$ | Cholesky factor, $A = G G^\top$ (local) | @sec-la-cholesky |
+| $\varsigma_i$, $\phi_i$, $\psi_i$ | singular values, left and right singular vectors of a general matrix (local) | @sec-la-svd |
+| $\operatorname{cond}(B)$ | condition number $\varsigma_1 / \varsigma_l$ | @sec-la-svd |
+| $q$ | rank of a truncated SVD (local) | @sec-la-svd |
 
 ## Running the code
 
