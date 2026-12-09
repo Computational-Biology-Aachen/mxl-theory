@@ -5,7 +5,7 @@
 # behaviour. Where does the system settle? Does it return there after a
 # small disturbance, or does it run off to somewhere else? Does it settle at
 # all, or does it oscillate? Steady-state scans, metabolic control analysis
-# and steady-state sensitivities (@sec-ss-sens) all assume that these
+# (@sec-mca) and steady-state sensitivities (@sec-ss-sens) all assume that these
 # questions have been answered: that a steady state exists, that we have
 # found it, and that it is stable.
 #

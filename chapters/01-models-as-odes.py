@@ -10,7 +10,7 @@
 # quantities are conserved, which flux distributions can be steady, and why
 # conservation laws make the Jacobian singular. That last point comes back
 # in steady-state and stability analysis (@sec-steady-states) and in
-# control analysis.
+# control analysis (@sec-mca).
 #
 # ## From reactions to differential equations
 #
@@ -288,7 +288,7 @@ model.get_right_hand_side(x_ss)
 # $$ {#eq-jacobian}
 #
 # The matrix $\partial v / \partial x$ holds the unscaled *elasticities* of
-# the reactions, which return in metabolic control analysis. Multiplying
+# the reactions, which return in metabolic control analysis (@sec-mca). Multiplying
 # @eq-jacobian from the left by $L$ gives $L J = 0$. So every conservation
 # law is a left null vector of $J$, and
 #

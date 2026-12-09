@@ -2,7 +2,7 @@
 # # Local sensitivities {#sec-local-sensitivities}
 #
 # Fitting, identifiability, experimental design and metabolic control
-# analysis all need the same ingredient: the derivative of what a model
+# analysis (@sec-mca) all need the same ingredient: the derivative of what a model
 # predicts with respect to its parameters. If $k_1$ increases a little, how
 # does the concentration of $y$ at $t = 2$ change? And by how much does
 # the mismatch between model and data change?
@@ -1312,7 +1312,7 @@ assert np.allclose(adj.gradient[wrt].to_numpy(), ss_table.loc["S"].to_numpy())
 
 # %% [markdown]
 # Scaled by $p / x^*$, these steady-state sensitivities are the *response
-# coefficients* of metabolic control analysis, which splits them further
+# coefficients* of metabolic control analysis (@sec-mca), which splits them further
 # into elasticities and control coefficients.
 #
 # ## Sensitivities in MxlPy

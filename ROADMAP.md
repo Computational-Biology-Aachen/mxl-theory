@@ -56,7 +56,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 - **Prerequisites:** 4.
 - **MxlPy:** `scans`.
 
-### 6. Metabolic control analysis · planned
+### 6. Metabolic control analysis · drafted
 - **Goal:** apportion control of fluxes and concentrations among the reactions.
 - **Concepts:** elasticities, flux and concentration control coefficients, summation and connectivity theorems, response coefficients, how MCA relates to steady-state sensitivities.
 - **Prerequisites:** 4.
