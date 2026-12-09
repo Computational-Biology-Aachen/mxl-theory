@@ -20,6 +20,7 @@ book:
     - part: "Local behaviour"
       chapters:
         - chapters/04-steady-states.py
+        - chapters/05-scans-bifurcations.py
         - chapters/07-local-sensitivities.py
     - references.qmd
 

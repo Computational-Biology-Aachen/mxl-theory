@@ -2,7 +2,7 @@
 
 An online companion book on the theory behind [MxlPy](https://github.com/Computational-Biology-Aachen/MxlPy). The MxlPy docs show *how* to use each feature. This book explains *why* the methods work, what they assume, and how MxlPy's backends (scipy, Assimulo, Native, JAX) implement them.
 
-**Status:** chapters 1, 2, 3, 4 and 7 drafted, the rest planned. See [ROADMAP.md](ROADMAP.md) for the chapter plan.
+**Status:** chapters 1, 2, 3, 4, 5 and 7 drafted, the rest planned. See [ROADMAP.md](ROADMAP.md) for the chapter plan.
 
 **Tooling:** a [Quarto](https://quarto.org) book project.
 - Chapters are percent-format `.py` files (`# %%` / `# %% [markdown]`), the same format mxl-blog uses.

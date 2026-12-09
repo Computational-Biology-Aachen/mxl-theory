@@ -50,7 +50,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 - **Prerequisites:** 1.
 - **MxlPy:** `stability`, `steady-state-model-builder`.
 
-### 5. Parameter scans and bifurcations — nice · planned
+### 5. Parameter scans and bifurcations — nice · drafted
 - **Goal:** show how steady states move as parameters change.
 - **Concepts:** steady-state and time-course scans, saddle-node and Hopf bifurcations (conceptual only, since MxlPy has no continuation code).
 - **Prerequisites:** 4.
