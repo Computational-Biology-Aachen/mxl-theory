@@ -16,6 +16,7 @@ book:
       chapters:
         - chapters/01-models-as-odes.py
         - chapters/02-numerical-integration.py
+        - chapters/03-timescale-separation.py
     - part: "Local behaviour"
       chapters:
         - chapters/07-local-sensitivities.py

@@ -36,7 +36,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 - **Prerequisites:** 1.
 - **MxlPy:** `integrators`. This chapter overlaps with practical-ode-integration on purpose.
 
-### 3. Timescale separation and quasi-steady state — should · planned
+### 3. Timescale separation and quasi-steady state — should · drafted
 - **Goal:** model reduction, and how it relates to stiffness.
 - **Concepts:** fast and slow variables, QSSA and its validity conditions, rapid-equilibrium assumptions, QSS surrogates.
 - **Prerequisites:** 1 (and 2 for the stiffness link).
