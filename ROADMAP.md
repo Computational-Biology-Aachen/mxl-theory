@@ -30,7 +30,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 - **Prerequisites:** none.
 - **MxlPy:** `basics`, `composition`; `qa.py` (counts conserved pools).
 
-### 2. Numerical integration essentials — should · planned
+### 2. Numerical integration essentials — should · drafted
 - **Goal:** explain enough about solvers that the later choices make sense.
 - **Concepts:** explicit vs implicit methods, stiffness, error control and tolerances, events and discontinuities. Covers what each backend offers: scipy, Assimulo, Native (Radau5, LSODA, CVODE), JAX.
 - **Prerequisites:** 1.
