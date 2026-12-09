@@ -178,12 +178,18 @@ $I$ an identity matrix.
 | $\hat R$, $\mathrm{ESS}$ | convergence diagnostic and effective sample size | @sec-mcmc-diagnostics |
 | $W$, $B$ | mean within-chain variance and variance of the chain means (local) | @sec-mcmc-diagnostics |
 | $\mathrm{ac}(\tau)$ | autocorrelation of the chains at lag $\tau$ (local) | @sec-mcmc-diagnostics |
-| $s_y$ | unknown scale factor of relative measurements (local) | @sec-smc |
+| $s_y$ | unknown scale factor of relative measurements (local) | @sec-smc, @sec-lie-derivatives |
 | $\zeta$, $\zeta_k$, $n_\zeta$ | tempering exponent, its value in stage $k$ and the number of stages | @sec-smc |
 | $\operatorname{pr}_\zeta(p)$ | tempered posterior $\propto \operatorname{pr}(y \mid p)^\zeta \operatorname{pr}(p)$ | @sec-smc |
 | $n_\mathrm{p}$, $W_i$ | number of particles and importance weight of particle $i$ (local) | @sec-smc |
 | $\mathcal{L}_\mathrm{prof}(p_j)$ | profile likelihood of parameter $p_j$ | @sec-posterior-profile |
 | $\Sigma_{\sim j}$ | covariance of all parameters except $p_j$, given $p_j$ | @sec-posterior-profile |
+| $o(x, p)$, $\hat y(t; p)$ | observation function and the continuous model output $o(x(t; p), p)$ | @sec-ident-definitions |
+| $o_k$ | $k$-th Lie derivative of $o$ along $f$, $\hat y^{(k)} = o_k(x, p)$ | @sec-lie-derivatives |
+| $\mathcal{O}$, $n_o$ | observability–identifiability matrix and number of observables | @sec-lie-derivatives |
+| $\mathcal{I}$ | Fisher information matrix, $S_\chi^\top S_\chi$ for Gaussian noise | @sec-fim |
+| $\Sigma$ | asymptotic covariance $\mathcal{I}^{-1}$ of $\hat p$ | @sec-fim |
+| $\varsigma_k$, $\psi_k$ | singular values and right singular vectors of $S_\chi$; $\mathcal{I}$ has eigenvalues $\varsigma_k^2$ | @sec-fim |
 
 ## Running the code
 

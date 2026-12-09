@@ -29,6 +29,7 @@ book:
         - chapters/09-likelihoods.py
         - chapters/10-fitting.py
         - chapters/11-bayesian-inference.py
+        - chapters/12-identifiability.py
     - references.qmd
 
 bibliography: references.bib

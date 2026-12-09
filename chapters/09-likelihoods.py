@@ -229,8 +229,8 @@ pd.DataFrame(
 # Weighting by the true noise gives the smallest scatter, as the
 # likelihood principle promises: for large data sets, no unbiased
 # estimator has a smaller variance than the maximum-likelihood estimate
-# (the Cramér–Rao bound, which reappears as the Fisher information in a
-# later chapter). The weights are part of the statistical model. Getting
+# (the Cramér–Rao bound, which reappears as the Fisher information in
+# @sec-fim). The weights are part of the statistical model. Getting
 # them wrong rarely makes a fit fail, but it throws away information, and
 # it makes every uncertainty computed from the fit wrong.
 #

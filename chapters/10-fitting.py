@@ -491,7 +491,7 @@ pd.DataFrame(rows).T.round(1)
 # - **Symmetries and non-identifiability.** Different parameter sets can
 #   give identical predictions, which produces several equivalent minima or
 #   whole valleys of them. These are a property of model and data, not of
-#   the optimiser, and they are the subject of a later chapter.
+#   the optimiser, and they are the subject of @sec-identifiability.
 #
 # The damped oscillator $\dot x = -a x - \omega y$, $\dot y = \omega x - a
 # y$ with $x(0) = 1$, $y(0) = 0$ shows the first two. Its solution is

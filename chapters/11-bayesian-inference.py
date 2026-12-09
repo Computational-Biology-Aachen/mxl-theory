@@ -830,8 +830,8 @@ pd.DataFrame(rows, index=["2.5 %", "97.5 %"]).transpose()
 # given data *and* prior. Using both is good practice: a profile that
 # levels off below the threshold flags a direction where the posterior is
 # the prior [@raue2013b]. Profiles, and how to decide which parameters
-# data can determine at all, are treated in detail together with
-# identifiability.
+# data can determine at all, are treated in detail in
+# @sec-identifiability.
 #
 # ## Bayesian inference in MxlPy {#sec-bayes-mxlpy}
 #

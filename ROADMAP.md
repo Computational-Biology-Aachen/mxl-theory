@@ -105,7 +105,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 - **Prerequisites:** 9, 10.
 - **MxlPy:** `bayesian-inference`, `fit/_mcmc.py`, `fit/_smc.py`.
 
-### 12. Identifiability · planned
+### 12. Identifiability · drafted
 - **Goal:** decide which parameters the data can actually determine.
 - **Concepts:** structural (a-priori, symbolic) vs practical identifiability, Fisher information matrix (FIM), profile likelihood, sloppiness.
 - **Prerequisites:** 7, 10.
