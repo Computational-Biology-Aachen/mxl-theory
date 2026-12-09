@@ -190,6 +190,14 @@ $I$ an identity matrix.
 | $\mathcal{I}$ | Fisher information matrix, $S_\chi^\top S_\chi$ for Gaussian noise | @sec-fim |
 | $\Sigma$ | asymptotic covariance $\mathcal{I}^{-1}$ of $\hat p$ | @sec-fim |
 | $\varsigma_k$, $\psi_k$ | singular values and right singular vectors of $S_\chi$; $\mathcal{I}$ has eigenvalues $\varsigma_k^2$ | @sec-fim |
+| $\hat y_\star(p)$, $y_\star$ | a prediction (model output not in the data) and a value of it or of its new measurement | @sec-pred-setting |
+| $\nabla \hat y_\star$, $\operatorname{se}(\hat y_\star)$ | gradient of the prediction with respect to $p$ and its delta-method standard error | @sec-delta-method |
+| $n_\mathrm{MC}$ | number of Monte Carlo samples | @sec-mc-propagation |
+| $q_\alpha$ | $\alpha$-quantile of a distribution (local) | @sec-mc-propagation |
+| $\mathcal{L}_\mathrm{prof}(y_\star)$ | prediction profile likelihood | @sec-prediction-profile |
+| $z$, $\sigma_\star$, $p^\dagger(z)$ | pseudo data point, its standard deviation, and the refit with it (local) | @sec-prediction-profile |
+| $\mathcal{L}_\mathrm{val}(y_\star)$ | validation profile of a new data point | @sec-validation |
+| $\eta_\star$, $\sigma_\star$ | noise of a new measurement and its standard deviation | @sec-validation |
 
 ## Running the code
 

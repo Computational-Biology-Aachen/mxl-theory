@@ -593,7 +593,7 @@ plt.show()
 #   aren't.** A prediction that depends mostly on stiff combinations is
 #   precise even if every single parameter has a wide interval
 #   [@gutenkunst2007]. Uncertainty should therefore be propagated to the
-#   predictions of interest, the subject of the next chapter, rather than
+#   predictions of interest, the subject of @sec-prediction-uncertainty, rather than
 #   judged from parameter intervals alone.
 # - **Measuring parameters one at a time is hard.** If the parameters are
 #   measured separately, small errors in each push the model along stiff

@@ -993,7 +993,7 @@ plt.show()
 #
 # **Using the samples.** Simulating the model for a subset of the
 # samples propagates the parameter uncertainty to predictions, the
-# subject of the chapter on prediction uncertainty.
+# subject of @sec-prediction-uncertainty.
 #
 # ## Summary
 #

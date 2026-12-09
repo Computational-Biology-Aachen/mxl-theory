@@ -111,7 +111,7 @@ Priorities for topics beyond the original scope: **must** / **should** / **nice*
 - **Prerequisites:** 7, 10.
 - **MxlPy:** `parameter_identifiability`, `symbolic/strikepy.py`.
 
-### 13. Uncertainty propagation and prediction uncertainty — must · planned
+### 13. Uncertainty propagation and prediction uncertainty — must · drafted
 - **Goal:** carry parameter uncertainty through to model predictions.
 - **Concepts:** Monte Carlo propagation, linearised (delta-method) bands, prediction profile likelihood.
 - **Prerequisites:** 11, 12.
