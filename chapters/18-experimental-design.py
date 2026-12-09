@@ -429,7 +429,7 @@ local_info = np.array(
     [[fim(p_hat, T_NEW, a) + fim(p_hat, T_NEW, b) for b in S0_FINE] for a in S0_FINE]
 )  # the local design is chosen at the estimate itself
 designs = {
-    "local, at $K_m$ estimate": np.unravel_index(
+    "local, at K_m estimate": np.unravel_index(
         np.linalg.slogdet(local_info)[1].argmax(), (n, n)
     ),
     "expected log det": np.unravel_index(pair_log_det.mean(0).argmax(), (n, n)),
@@ -453,13 +453,15 @@ robust_table.round(3)
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.5, 3.2), layout="constrained")
 best_single = S0_FINE[np.linalg.slogdet(single)[1].argmax(axis=1)]
 ax1.plot(KM_VALLEY, best_single, "o-", ms=3)
-ax1.plot(KM_VALLEY, KM_VALLEY, "k:", lw=1, label="$s_0 = K_m$")
-ax1.set(xscale="log", yscale="log", xlabel="$K_m$", ylabel="best $s_0$")
+ax1.plot(KM_VALLEY, KM_VALLEY, "k:", lw=1, label=r"$s_0 = K_m$")
+ax1.set(xscale="log", yscale="log", xlabel=r"$K_m$", ylabel=r"best $s_0$")
 ax1.legend(frameon=False)
 for name, ij in designs.items():
-    ax2.plot(KM_VALLEY, efficiency[:, ij[0], ij[1]], label=name)
+    ax2.plot(
+        KM_VALLEY, efficiency[:, ij[0], ij[1]], label=name.replace("K_m", r"$K_m$")
+    )
 ax2.axvline(p_hat[1], color="0.5", ls=":", lw=1)
-ax2.set(xscale="log", xlabel="$K_m$", ylabel="D-efficiency", ylim=(0, 1.05))
+ax2.set(xscale="log", xlabel=r"$K_m$", ylabel="D-efficiency", ylim=(0, 1.05))
 ax2.legend(frameon=False, fontsize="small")
 plt.show()
 
