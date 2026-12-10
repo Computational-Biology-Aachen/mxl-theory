@@ -252,13 +252,15 @@ def levenberg_marquardt(theta: np.ndarray, lam: float = 1e-2, max_iter: int = 10
     for _ in range(max_iter):
         jac, r = chi_jac(theta), chi(theta)
         jtj, n_jac = jac.T @ jac, n_jac + 1
-        while True:  # raise the damping until the step reduces the loss
+        while lam < 1e12:  # raise the damping until the step reduces the loss
             step = np.linalg.solve(jtj + lam * np.diag(np.diag(jtj)), -jac.T @ r)
             n_loss += 1
             if (new := loss(theta + step)) < current:
                 theta, current, lam = theta + step, new, lam / 3
                 break
             lam *= 2
+        else:  # no step reduces the loss any more: at the optimum
+            break
         path.append(theta)
         if np.linalg.norm(step) < 1e-10:
             break

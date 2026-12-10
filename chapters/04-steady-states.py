@@ -335,7 +335,7 @@ def augmented_jac(x: np.ndarray) -> np.ndarray:
 
 x = guess.copy()
 newton_residuals = [np.linalg.norm(augmented(x))]
-while newton_residuals[-1] > 1e-14:
+while newton_residuals[-1] > 1e-14 and len(newton_residuals) < 20:
     x = x + np.linalg.solve(augmented_jac(x), -augmented(x))
     newton_residuals.append(np.linalg.norm(augmented(x)))
 print("x* =", x.round(10))
