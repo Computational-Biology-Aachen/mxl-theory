@@ -39,8 +39,19 @@ jobs:
           version: 1.8.25
           tinytex: true
 
-      # _freeze/ is not committed, so every chapter executes from scratch and
-      # any failing cell fails the build.
+      # Quarto executes every chapter twice (HTML and PDF) and stores the
+      # results in _freeze/ (freeze: auto), keyed by the chapter's source hash:
+      # a restored _freeze/ re-executes only the chapters that changed. A new
+      # uv.lock (e.g. an MxlPy bump) starts from an empty _freeze/, so every
+      # chapter is re-run against the new dependencies.
+      - name: Restore execution cache
+        uses: actions/cache@v5
+        with:
+          path: _freeze
+          key: freeze-${{ hashFiles('uv.lock') }}-${{ hashFiles('chapters/**', '*.qmd', '_quarto.yml') }}
+          restore-keys: |
+            freeze-${{ hashFiles('uv.lock') }}-
+
       - name: Render book (HTML + PDF)
         run: quarto render
         env:

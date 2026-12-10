@@ -6,7 +6,7 @@ An online companion book on the theory behind [MxlPy](https://github.com/Computa
 
 **Tooling:** a [Quarto](https://quarto.org) book project.
 - Chapters are percent-format `.py` files (`# %%` / `# %% [markdown]`), the same format mxl-blog uses.
-- All code executes at build time (jax, torch, native solvers included), and readers see static results. `freeze: auto` only speeds up local re-renders; `_freeze/` is not committed, so CI executes every chapter from scratch.
+- All code executes at build time (jax, torch, native solvers included), and readers see static results. `freeze: auto` re-executes only chapters whose source changed. `_freeze/` is not committed; CI keeps it in `actions/cache`, keyed by `uv.lock`, so a dependency bump re-runs every chapter.
 - Output is HTML on GitHub Pages plus a PDF.
 - In-browser cells (Pyodide / marimo islands) are optional, and only for numpy/scipy/sympy demos.
 - Notation: the table in `index.qmd` (*Notation*) is the single source of truth. Every chapter must add the symbols it introduces to it, and reuse its symbols rather than inventing new ones.
@@ -24,4 +24,4 @@ QUARTO_PYTHON=$PWD/.venv/bin/python quarto preview   # or: quarto render  (HTML 
 
 Chapters live in `chapters/` as percent-format `.py` files. Quarto cell options use `#|` lines.
 
-CI (`.github/workflows/book.yml`) runs on every PR and push. It checks formatting and lint with ruff, then renders the whole book from scratch (HTML + PDF), so a failing cell fails the build. Pushes to `main` also deploy to GitHub Pages.
+CI (`.github/workflows/book.yml`) runs on every PR and push. It checks formatting and lint with ruff, then renders the whole book (HTML + PDF), executing every chapter that changed since the cached `_freeze/` (all of them after a `uv.lock` change), so a failing cell fails the build. Pushes to `main` also deploy to GitHub Pages.
